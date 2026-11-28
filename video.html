@@ -13,7 +13,7 @@ button,a.btn{font:600 15px system-ui;border:1px solid #1c1c1a;background:#1c1c1a
 </head>
 <body>
 <canvas id="out" width="1080" height="1080"></canvas>
-<div><button id="rec">Record video (34 s)</button> <a id="dl" class="btn" style="display:none">Download video</a></div>
+<div><button id="rec">Record video (38 s)</button> <a id="dl" class="btn" style="display:none">Download video</a></div>
 <div id="msg"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -49,7 +49,7 @@ if(t.k==='gas'){cyl(0.4,0.5,0x8a8a8a,o,top+0.25,0,g,true);cyl(0.32,0.02,0x444444
 if(t.k==='relay'){box(0.65,0.55,0.9,0x2563eb,o,top+0.28,0,g);box(0.3,0.3,0.5,0x16a34a,o+t.s*0.5,top+0.15,0,g);}
 if(t.k==='buzz')cyl(0.35,0.3,0x111111,o,top+0.15,0,g);
 if(t.k==='imu')box(0.35,0.06,0.35,0x111111,o,top+0.03,0,g);
-if(t.k==='ad'){box(0.3,0.38,1.6,0x111111,t.s*0.15,top+0.19,0,g);box(0.4,0.35,0.7,0x16a34a,t.s*0.75,top+0.17,0.45,g);const hc=new THREE.Group();box(0.06,0.85,1.6,0x1d6fd8,0,0,0,hc);[-0.45,0.45].forEach(zz=>{const c=cyl(0.28,0.4,0xc8c8c8,t.s*0.23,0.05,zz,hc,true);c.rotation.z=Math.PI/2;});hc.position.set(t.s*0.15,top+0.8,0);g.add(hc);}
+if(t.k==='ad'){box(0.3,0.38,1.6,0x111111,t.s*0.15,top+0.19,0,g);box(0.4,0.35,0.7,0x16a34a,t.s*0.75,top+0.17,0.45,g);const hc=new THREE.Group();box(0.06,0.85,1.6,0x1d6fd8,0,0,0,hc);[-0.45,0.45].forEach(zz=>{const c=cyl(0.28,0.4,0xc8c8c8,t.s*0.23,0.05,zz,hc,true);c.rotation.z=Math.PI/2;});hc.position.set(t.s*0.15,top+0.8,0);g.add(hc);t.hc=hc;const dh=new THREE.Group();box(0.06,0.7,0.8,0x1a5fd0,0,0,0,dh);box(0.3,0.5,0.55,0x3fa9e0,t.s*0.18,0.05,0,dh);dh.position.copy(hc.position);dh.visible=false;g.add(dh);t.dh=dh;const pr=new THREE.Group();box(0.06,0.8,0.9,0x1a7a3a,0,0,0,pr);const dm=new THREE.Mesh(new THREE.SphereGeometry(0.36,24,16,0,Math.PI*2,0,Math.PI/2),mat(0xf6f6f2));dm.rotation.z=-t.s*Math.PI/2;dm.position.set(t.s*0.04,0.05,0);pr.add(dm);pr.position.copy(hc.position);pr.visible=false;g.add(pr);t.pr=pr;t.hy=hc.position.y;}
 if(t.k==='us')[-0.8,0.8].forEach(zz=>{cyl(0.48,0.5,0xc8c8c8,o,top+0.25,zz,g,true);cyl(0.38,0.02,0x555555,o,top+0.51,zz,g);});
 if(t.k==='led')t.bulbs=[-1.2,-0.4,0.4,1.2].map((zz,i)=>cyl(0.15,0.4,[0xff6b6b,0xffd166,0x6bff95,0x6bb8ff][i],o,top+0.2,zz,g));
 flat(txt(t.n,1.6,0.26,'#ffffff'),o,top+0.025,d/2-0.3,g);
@@ -72,8 +72,8 @@ const COL={green:0x22c55e,red:0xef4444,amber:0xf59e0b};
 function led(i,c){const t=T[i];t.z.forEach(z=>{const m=pl[t.s+':'+z].material;m.color.setHex(c==='off'?0xdddddd:COL[c]);m.emissive=new THREE.Color(c==='off'?0:COL[c]);m.emissiveIntensity=0.9;});const tm=tleds[i].material;tm.color.setHex(c==='off'?0x444444:COL[c]);tm.emissive=new THREE.Color(c==='off'?0:COL[c]);tm.emissiveIntensity=0.9;}
 const LB=T.find(t=>t.k==='led');const bulbs=on=>LB.bulbs.forEach(b=>{b.material.emissive=new THREE.Color(on?b.material.color:0);b.material.emissiveIntensity=on?0.8:0;});
 const cl=x=>x<0?0:x>1?1:x,seg=(t,a,b)=>cl((t-a)/(b-a)),ez=p=>p<0.5?2*p*p:1-Math.pow(-2*p+2,2)/2,lp=(a,b,p)=>a+(b-a)*p;
-const DUR=34;
-const CAP=[[0,3.2,'Universal ESP32 Kit','A plug-and-play IoT board for schools, universities and makers'],[3.2,14,'Sensors click in like tiles','The board recognises each one and sets it up automatically'],[14,19.5,'Describe it. The AI writes the code.','Upload by USB-C or Wi-Fi'],[19.5,23.5,'A fuse on every port','One mistake never takes the board down'],[23.5,27.5,'Connects to Blynk, ThingSpeak and more','MQTT · Home Assistant · Arduino Cloud · Node-RED'],[27.5,31,'10 ports · ESP32-S31 · open software','Works with sensors you already own'],[31,34.5,'Mohammed Olamilekan Aliyu','mohaliyu07.github.io/esp32-kit']];
+const DUR=38;
+const CAP=[[0,3.2,'Universal ESP32 Kit','A plug-and-play IoT board for schools, universities and makers'],[3.2,14,'Sensors click in like tiles','The board recognises each one and sets it up automatically'],[14,19.5,'Describe it. The AI writes the code.','Upload by USB-C or Wi-Fi'],[19.5,23.5,'A fuse on every port','One mistake never takes the board down'],[23.5,27.5,'Connects to Blynk, ThingSpeak and more','MQTT · Home Assistant · Arduino Cloud · Node-RED'],[27.5,31.5,'Connect any sensor','Use sensors you already own: adapter tile or Qwiic'],[31.5,35,'10 ports · ESP32-S31 · open software','Our tiles and yours, on one board'],[35,38.5,'Mohammed Olamilekan Aliyu','mohaliyu07.github.io/esp32-kit']];
 function sub(t){
 if(t<3.2)return 'An ESP32-S31 board with 10 sensor ports';
 if(t<3.4)return '';
@@ -86,13 +86,15 @@ if(t<22.8)return 'Port 2 shorted: only its fuse trips, the rest keep running';
 if(t<23.5)return 'Short removed: port 2 recovers by itself';
 if(t<24.2)return 'The same board connects to IoT platforms';
 if(t<27.5)return 'Live readings stream to a Blynk or ThingSpeak dashboard';
-if(t<31)return 'Any port takes our tiles or sensors you already own';
+if(t<28.2)return 'Any sensor you bought online plugs into the adapter tile';
+if(t<31.5){const k=Math.min(2,Math.floor((t-28.2)/1.1));return ['HC-SR04 ultrasonic: plugged in, named, working','DHT11 temperature: same adapter, any port','PIR motion sensor: tell the AI what it is, done'][k];}
+if(t<35)return 'Any port takes our tiles or sensors you already own';
 return '';}
 let state={};
 function frame(t){
-const up=ez(seg(t,14,15))-ez(seg(t,19,20));const cu=ez(seg(t,23.5,24.5))-ez(seg(t,27,28));const ang=-0.7+t*0.03,dist=26-7*ez(seg(t,0,4))+3*up+4*cu+3*ez(seg(t,27.5,30));const cx=Math.sin(ang)*dist,cz=Math.cos(ang)*dist;camera.position.set(cx+0.5+2*up,lp(17,12,ez(seg(t,0,4)))+up,cz+1+3*up);camera.lookAt(0.6+2.2*up-2.6*cu,-1.4+1.2*cu,0.6+3.2*up+1.5*cu);
+const up=ez(seg(t,14,15))-ez(seg(t,19,20));const cu=ez(seg(t,23.5,24.5))-ez(seg(t,27,28));const ang=-0.7+t*0.03,dist=26-7*ez(seg(t,0,4))+3*up+4*cu+3*ez(seg(t,31.5,34));const cx=Math.sin(ang)*dist,cz=Math.cos(ang)*dist;camera.position.set(cx+0.5+2*up,lp(17,12,ez(seg(t,0,4)))+up,cz+1+3*up);camera.lookAt(0.6+2.2*up-2.6*cu,-1.4+1.2*cu,0.6+3.2*up+1.5*cu);const az=ez(seg(t,27.5,28.3))-ez(seg(t,31,31.6));if(az>0){const P=new THREE.Vector3(-8.5,5.2,6.5),Q=new THREE.Vector3(-1.9,0.7,2.1);camera.position.lerp(P,az);const lk=new THREE.Vector3(0.6,-1.4,0.8).lerp(Q,az);camera.lookAt(lk);}
 tiles.forEach((g,i)=>{const tt=T[i];const s0=3.4+i*1.3;const d=ez(seg(t,s0,s0+0.55)),sl=ez(seg(t,s0+0.6,s0+0.95));let y=lp(3.2,Y,d),x=lp(tt.s*2.75,tt.s*1.85,sl);
-if(t>=27.5&&t<31){const e=Math.sin(Math.PI*seg(t,27.6,30.8));y=Y+e*1.8;x=tt.s*(1.85+e*0.55);}
+if(t>=31.5&&t<35){const e=Math.sin(Math.PI*seg(t,31.6,34.8));y=Y+e*1.8;x=tt.s*(1.85+e*0.55);}
 g.position.set(x,y,tt.cz);const on=t>s0+1.0;let c=on?(tt.k==='ad'?'amber':'green'):'off';if(tt.k==='ad'&&t>14)c='green';if(i===1&&t>20&&t<22.8)c=Math.sin(t*20)>0?'red':'off';if(state[i]!==c){led(i,c);state[i]=c;}});
 if(t<3.4)screen.redraw('Ready','0 tiles');
 else if(t<14){const n=Math.min(8,Math.floor((t-3.4)/1.3)+1);if(state.n!==n){state.n=n;screen.redraw(T[n-1].n,n+' tiles');}}
@@ -104,16 +106,18 @@ pk.forEach((s,i)=>{if(t>15.5&&t<18){const q=((t-15.5)*0.7+i/5)%1;s.position.lerp
 const dv=Math.min(seg(t,23.6,24.4),1-seg(t,27.1,27.9));dash.material.opacity=dv;dash.lookAt(camera.position);
 if(t>=23.5&&t<27.5){const p=Math.round(seg(t,24.2,27)*20)/20;if(state.dp!==p){state.dp=p;dash.redraw(p);}}
 cpk.forEach((s,i)=>{if(t>24.2&&t<27){const q=((t-24.2)*0.8+i/4)%1;s.position.lerpVectors(CA,CB,q);s.position.y+=Math.sin(q*Math.PI)*2;s.material.opacity=Math.sin(q*Math.PI);}else s.material.opacity=0;});
+{const A=T[3];if(A.hc){const sw=[A.hc,A.dh,A.pr];if(t>=27.5&&t<31.5){const k=Math.min(2,Math.floor((t-28.2)/1.1));const lt=t<28.2?0:(t-28.2)-k*1.1;sw.forEach((o,j)=>{o.visible=(t<28.2?j===0:j===k);});const cur=t<28.2?A.hc:sw[k];const dy=t<28.2?0:(lt<0.35?(1-ez(lt/0.35))*1.6:0)+(lt>0.9&&k<2?ez((lt-0.9)/0.2)*1.6:0);cur.position.y=A.hy+dy;const c=t<28.2?'amber':(lt<0.45?'off':lt<0.65?'amber':'green');if(state[3]!==c){led(3,c);state[3]=c;}}else{sw.forEach((o,j)=>{o.visible=j===0;o.position.y=A.hy;});}}}
 renderer.render(scene,camera);
 ctx.drawImage(renderer.domElement,0,0);
 const cap=CAP.find(c=>t>=c[0]&&t<c[1]);
-if(cap){const a=Math.min(1,seg(t,cap[0],cap[0]+0.4),1-seg(t,cap[1]-0.4,cap[1]));const end=cap===CAP[6];
+if(cap){const a=Math.min(1,seg(t,cap[0],cap[0]+0.4),1-seg(t,cap[1]-0.4,cap[1]));const end=cap===CAP[7];
 ctx.globalAlpha=a;ctx.fillStyle=end?'rgba(20,20,18,0.86)':'rgba(251,251,248,0.92)';const h=end?260:150;const y=end?S/2-h/2:36;ctx.fillRect(50,y,S-100,h);
 ctx.fillStyle=end?'#ffffff':'#1c1c1a';ctx.textAlign='center';ctx.font=`600 ${end?54:46}px Georgia, serif`;ctx.fillText(cap[2],S/2,y+(end?110:66));
 ctx.fillStyle=end?'#9fc6f0':'#5b5b55';ctx.font=`400 ${end?36:32}px system-ui, sans-serif`;ctx.fillText(cap[3],S/2,y+(end?175:114));ctx.globalAlpha=1;}
 const sb=sub(t);if(sb){let fs=34;ctx.font=`500 ${fs}px system-ui, sans-serif`;while(ctx.measureText(sb).width>S-160&&fs>22){fs-=2;ctx.font=`500 ${fs}px system-ui, sans-serif`;}const w=Math.min(S-80,ctx.measureText(sb).width+60);ctx.fillStyle='rgba(15,15,14,0.82)';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(S/2-w/2,S-120,w,64,14);else ctx.rect(S/2-w/2,S-120,w,64);ctx.fill();ctx.fillStyle='#ffffff';ctx.textAlign='center';ctx.fillText(sb,S/2,S-77);}
 }
 frame(0);window.__frame=t=>{previewOff=true;frame(t);};
+window.__still=()=>{previewOff=true;state={};frame(13.9);T.forEach((tt,i)=>led(i,'green'));screen.redraw('22.8 \u00b0C','8 tiles · 10 ports','#7fe0a0');bulbs(true);dash.material.opacity=0;camera.position.set(-9.5,10.5,12.5);camera.lookAt(0.3,-0.8,0.6);renderer.render(scene,camera);const c=document.createElement('canvas');c.width=S;c.height=S;const g=c.getContext('2d');g.drawImage(renderer.domElement,0,0);g.fillStyle='#1c1c1a';g.textAlign='left';g.font='600 52px Georgia, serif';g.fillText('Universal ESP32 Kit',60,100);g.fillStyle='#5b5b55';g.font='400 30px system-ui, sans-serif';g.fillText('10 ports · click-lock sensor tiles · ESP32-S31',60,148);g.font='400 26px system-ui, sans-serif';g.fillText('mohaliyu07.github.io/esp32-kit',60,S-50);return new Promise(r=>c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='universal-esp32-kit-board.png';document.body.appendChild(a);a.click();r(b.size);},'image/png'));};
 const msg=document.getElementById('msg'),dlA=document.getElementById('dl');
 let recording=false;var previewOff=false;
 function record(){if(recording)return;recording=true;state={};T.forEach((_,i)=>led(i,'off'));bulbs(false);
@@ -121,7 +125,7 @@ const types=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9',
 if(!type){msg.textContent='This browser cannot record video.';recording=false;return;}
 const stream=out.captureStream(30);const rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:8e6});const chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
 rec.onstop=()=>{const ext=type.startsWith('video/mp4')?'mp4':'webm';const blob=new Blob(chunks,{type:type.split(';')[0]});const url=URL.createObjectURL(blob);dlA.href=url;dlA.download='universal-esp32-kit.'+ext;dlA.style.display='inline-block';msg.textContent=`Done: ${(blob.size/1e6).toFixed(1)} MB ${ext.toUpperCase()}. Press Download video.`;recording=false;window.__videoReady={ext,size:blob.size};};
-rec.start(500);msg.textContent='Recording… keep this tab visible (34 s).';const t0=performance.now();
+rec.start(500);msg.textContent='Recording… keep this tab visible (38 s).';const t0=performance.now();
 const loop=now=>{const t=(now-t0)/1000;frame(Math.min(t,DUR));if(t<DUR)requestAnimationFrame(loop);else setTimeout(()=>rec.stop(),300);};requestAnimationFrame(loop);}
 document.getElementById('rec').onclick=record;
 let pv=performance.now();const prev=now=>{if(!recording&&!previewOff)frame(((now-pv)/1000)%DUR);requestAnimationFrame(prev);};requestAnimationFrame(prev);
