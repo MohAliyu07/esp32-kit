@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal ESP32 Kit preview</title>
+<style>
+/* VOICE: calm technical design package, like a university design report.
+   IDEA: the printed engineering document that ships with a dev board.
+   PICTURE: a live 3D board you can assemble, explode and program.
+   COLOUR and TYPE: paper, ink, PCB-black, signal blue, tile amber; Georgia heads, system sans body.
+   LAYOUT: single column, sticky contents, numbered sections, ruled tables. */
+:root{color-scheme:light dark;
+--paper:light-dark(#fbfbf8,#151513);--card:light-dark(#ffffff,#1d1d1a);--ink:light-dark(#1c1c1a,#ecebe4);--mute:light-dark(#5b5b55,#a9a89f);--faint:light-dark(#8b8b84,#7d7c75);
+--line:light-dark(#cfcfc7,#3a3a35);--rule:light-dark(#e4e4dd,#2c2c28);--sig:light-dark(#1f5fa8,#7fb2ee);--sig-l:light-dark(#dce8f6,#1d2c40);--amb:light-dark(#b8650f,#f0a24a);--amb-l:light-dark(#fbe9d8,#3a2a17);
+--ok:light-dark(#2f7a2a,#7fd17a);--bad:light-dark(#b3261e,#ff8a80);--warn:light-dark(#8a5a00,#f2c46b);--warn-l:light-dark(#fff4dc,#3a2f14);--soft:light-dark(#f4f4ef,#232320);
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Times New Roman",Times,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line);background:var(--card)}
+header.top .wrap{padding-top:40px;padding-bottom:32px}
+.kicker{font:600 13px/1 var(--sans);color:var(--sig);margin:0 0 14px}
+h1{font:600 clamp(26px,3.4vw,38px)/1.18 var(--serif);margin:0 0 14px;max-width:900px;text-wrap:balance}
+.author{color:var(--mute);margin:0 0 18px;font-size:15px}.author strong{color:var(--ink);font-weight:600}
+.summary{max-width:860px;margin:0 0 26px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fact{border:1px solid var(--line);border-radius:6px;padding:14px 16px;background:var(--paper)}
+.fact .big{font:600 22px/1.2 var(--serif);display:block;margin-bottom:4px}.fact .sub{font-size:14px;color:var(--mute)}
+nav.toc{background:color-mix(in srgb,var(--paper) 96%,transparent);border-bottom:1px solid var(--line)}
+@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}}
+nav.toc ol{list-style:none;margin:0;padding:8px 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px}
+nav.toc a{color:var(--mute);text-decoration:none}nav.toc a:hover,nav.toc a:focus{color:var(--sig);text-decoration:underline}
+section{padding:44px 0 8px;border-bottom:1px solid var(--rule)}section:last-of-type{border-bottom:0}
+h2{font:600 24px/1.25 var(--serif);margin:0 0 6px}h2 .no{color:var(--faint);font-weight:400;margin-right:8px}
+h3{font:600 17px/1.3 var(--sans);margin:26px 0 8px}
+p{margin:0 0 14px;max-width:820px}.lead{color:var(--mute);max-width:820px;margin-bottom:22px}
+figure{margin:18px 0 26px}figcaption{font-size:13.5px;line-height:1.5;color:var(--mute);max-width:860px;margin-top:10px}figcaption b{color:var(--ink);font-weight:600}
+.note{display:inline-block;font-size:13px;font-weight:600;color:var(--warn);background:var(--warn-l);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);border-radius:4px;padding:2px 8px;margin:0 0 12px}
+code,.mono{font-family:var(--mono);font-size:.9em}a{color:var(--sig)}
+.tbl{overflow-x:auto;max-width:100%;margin:10px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
+caption{caption-side:top;text-align:left;font:600 13px/1.4 var(--sans);color:var(--mute);padding:0 0 8px}
+th,td{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:7px 10px;text-align:left;vertical-align:top}
+thead th{border-top:1.5px solid var(--ink);border-bottom:1px solid var(--ink);font-weight:600;font-size:13px}
+tbody tr:last-child td{border-bottom:1.5px solid var(--ink)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:600;background:var(--soft)}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 10px}
+button{font:600 14px/1 var(--sans);border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:4px;padding:0 14px;min-height:40px;cursor:pointer}
+button:hover{background:var(--soft)}button:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+button.primary{background:var(--ink);color:var(--card)}
+.ctr{font-size:13px;color:var(--mute)}
+.stage{position:relative;height:clamp(340px,52vw,520px);border-radius:4px;background:var(--soft);overflow:hidden;cursor:grab}
+.stage canvas{display:block;width:100%;height:100%}
+.status{font:13.5px/1.5 var(--mono);color:var(--ink);background:var(--soft);border:1px solid var(--rule);border-radius:4px;padding:8px 12px;margin-top:10px;min-height:2.6em}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+ol.steps li{counter-increment:s;border:1px solid var(--rule);border-radius:4px;padding:8px 10px 9px;font-size:13.5px;line-height:1.4;color:var(--mute);background:var(--paper)}
+ol.steps li::before{content:counter(s);display:inline-block;font:600 12px/20px var(--sans);width:20px;height:20px;border-radius:50%;border:1px solid currentColor;text-align:center;margin-right:6px}
+ol.steps li.on{border-color:var(--sig);color:var(--ink);background:var(--sig-l)}ol.steps li.on::before{background:var(--sig);border-color:var(--sig);color:#fff}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.mod h3{margin:0 0 6px;font-family:var(--serif)}.mod .code{display:inline-block;font:600 12px/1 var(--mono);background:var(--sig-l);color:var(--sig);border-radius:3px;padding:4px 6px;margin-right:8px;vertical-align:2px}
+.mod p{font-size:14.5px}.mod .parts{font-size:13px;color:var(--mute)}
+details summary{cursor:pointer;font-size:14px;color:var(--sig)}details ul{font-size:14px;padding-left:18px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+ul.plain{padding-left:18px}ul.plain li{margin-bottom:8px;max-width:760px}
+.bar{display:flex;height:30px;border-radius:4px;overflow:hidden;border:1px solid var(--line);margin:8px 0}
+.bar span{display:flex;align-items:center;justify-content:center;color:#fff;font:600 12px/1 var(--sans);white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.drawing{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px}
+svg{max-width:100%;height:auto;display:block}svg text{font-family:var(--sans);fill:var(--ink)}
+.dot-ok{color:var(--ok)}.dot-amb{color:var(--amb)}.dot-bad{color:var(--bad)}
+.refs li{margin-bottom:6px;font-size:14.5px}
+footer{padding:28px 0 40px;color:var(--faint);font-size:13px}
+@media(max-width:760px){.facts,.two{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#lockTile{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<p class="kicker">Concept preview · Version 1</p>
+<h1>Universal ESP32 Kit: a 10-port plug-and-play IoT trainer board with click-lock sensor tiles</h1>
+<p class="author"><strong>Mohammed Olamilekan Aliyu</strong> · Electronics Engineer · Hatfield, Hertfordshire · November 2026</p>
+<p class="summary">The Universal ESP32 Kit is a development board for schools, universities and makers. Sensors come as flat tiles that drop onto a port, slide into two rails and click. Each tile carries an ID chip, so the board knows what was plugged in and loads the driver itself. Students then describe what they want in plain English and an AI workspace writes the code and uploads it over USB-C or Wi-Fi. Any sensor bought online also works, through an adapter tile or the Qwiic sockets. Every port has its own fuse and status light, so one shorted tile never takes the board down. This page shows the concept in 3D and how the software works.</p>
+<div class="facts">
+<div class="fact"><span class="big">10 ports</span><span class="sub">two columns of five; double-width tiles span two ports for bigger sensors.</span></div>
+<div class="fact"><span class="big">ESP32-S31</span><span class="sub">dual-core RISC-V with Wi-Fi 6, Bluetooth 5.4, Thread and Zigbee.</span></div>
+<div class="fact"><span class="big">Three ways to connect</span><span class="sub">our ID-chip tiles, an adapter tile for any online sensor, and two Qwiic sockets.</span></div>
+</div>
+</div></header>
+<nav class="toc" aria-label="Contents"><div class="wrap"><ol>
+<li><a href="#overview">Overview</a></li><li><a href="#features">1 Features</a></li><li><a href="#tiles">2 Sensors</a></li><li><a href="#code">3 Software</a></li><li><a href="#lights">4 Status lights</a></li><li><a href="#contact">Get involved</a></li>
+</ol></div></nav>
+<main class="wrap">
+<section id="overview">
+<h2>The kit at a glance</h2>
+<p class="lead">Press Play to assemble the board one tile at a time, then upload a program. Step moves one stage at a time, Explode lifts every tile off its port, and you can drag to rotate.</p>
+<div class="demo">
+<div class="controls" role="group" aria-label="Animation controls">
+<button type="button" id="hBack" aria-label="Step back">‹ Step</button>
+<button type="button" id="hPlay" class="primary">Play</button>
+<button type="button" id="hFwd" aria-label="Step forward">Step ›</button>
+<button type="button" id="hExp">Explode</button>
+<button type="button" id="hUsb">Upload by USB</button>
+<button type="button" id="hWifi">Upload by Wi-Fi</button>
+<button type="button" id="hShort">Short a port</button>
+<span class="ctr" id="hCtr" aria-live="polite"></span>
+</div>
+<div class="stage" id="hero" aria-hidden="true"></div>
+<div class="status" id="hStatus" aria-live="polite">Loading the 3D model…</div>
+</div>
+<figcaption><b>Fig. 1.</b> Version 1 board, 3D concept (not to exact scale). From the top: antenna zone, ESP32-S31 module, ten ports in two columns with the screen between rows two and three, then battery, two Qwiic sockets, Boot / User / Reset buttons and USB-C. Tiles shown: SHT40 temperature, MQ-2 gas, relay, adapter with an HC-SR04, buzzer, double-width ultrasonic, IMU and double-width LED bar.</figcaption>
+</section>
+<section id="features">
+<h2><span class="no">1</span>Features</h2>
+<p class="lead">Built for classrooms first: quick to set up, hard to break, and open to any sensor a student already owns.</p>
+<div class="mods">
+<article class="mod"><h3><span class="code">1</span>Click-lock tiles</h3><p>Sensors come as flat tiles that drop on, slide in and click. No wires, no magnets, and they only fit one way.</p></article>
+<article class="mod"><h3><span class="code">2</span>Knows what you plugged in</h3><p>Each tile identifies itself, so the board sets it up automatically and lights the port green.</p></article>
+<article class="mod"><h3><span class="code">3</span>Protected ports</h3><p>A short on one tile only switches off that port. The rest of the board keeps running and the port recovers by itself.</p></article>
+<article class="mod"><h3><span class="code">4</span>Screen and battery</h3><p>Readings on the board itself, and it runs away from a laptop.</p></article>
+<article class="mod"><h3><span class="code">5</span>USB-C and Wi-Fi upload</h3><p>Program it with a cable or wirelessly, from Arduino, ESP-IDF or the AI workspace.</p></article>
+<article class="mod"><h3><span class="code">6</span>Clean radio design</h3><p>The antenna sits over a clear zone at the board edge for reliable Wi-Fi and Bluetooth.</p></article>
+</div>
+</section>
+<section id="tiles">
+<h2><span class="no">2</span>Sensors: three ways to connect</h2>
+<p class="lead">Any port takes any tile. A school can buy our auto-detecting tiles, a student can use sensors they already own, and both can be mixed on one board.</p>
+<div class="mods">
+<article class="mod"><h3><span class="code">T</span>Our own tile</h3><p>A small carrier PCB with the gold pads underneath, an ID chip, a fuse and the sensor on top, all in a case that overhangs the board edge.</p><p class="parts">Detected automatically · green as soon as it clicks in</p>
+</article>
+<article class="mod"><h3><span class="code">A</span>Adapter tile</h3><p>Female header, screw terminals and a Qwiic socket on one tile. Plug in any sensor bought online: DHT11, HC-SR04, PIR, soil probe, servo, relay modules.</p><p class="parts">Amber until the student says what is attached, then green</p>
+</article>
+<article class="mod"><h3><span class="code">Q</span>Qwiic sockets</h3><p>Two 4-pin sockets on the main board for Qwiic / STEMMA QT sensors. Several can be daisy-chained on one cable.</p><p class="parts">Found by an I2C address scan · no tile needed</p>
+</article>
+</div>
+
+</section>
+<section id="code">
+<h2><span class="no">3</span>Programming: AI, USB and Wi-Fi</h2>
+<p class="lead">The student describes the project in plain English. The AI workspace already knows which tiles are on which ports, writes the code, builds it and sends it to the board. If a cable is plugged in it uses USB; if not, it uses Wi-Fi.</p>
+<div class="demo">
+<div class="controls" role="group" aria-label="Software animation">
+<button type="button" class="primary" data-m="usb">AI upload by USB</button>
+<button type="button" data-m="wifi">AI upload by Wi-Fi</button>
+<button type="button" data-m="local">Local web page</button>
+<button type="button" data-m="ble">Phone setup by Bluetooth</button>
+<button type="button" data-m="cloud">Blynk / ThingSpeak</button>
+</div>
+<div class="drawing" style="border:0;padding:0">
+<svg id="sw" viewBox="0 0 900 440" role="img" aria-label="Animation of the board talking to a laptop, a phone and cloud platforms">
+<g id="swPaths" fill="none" stroke-width="2">
+<path id="pUsb" d="M232 300 C300 335,330 335,368 300" stroke="var(--line)"/>
+<path id="pWifi" d="M232 175 C290 85,330 85,380 128" stroke="var(--line)" stroke-dasharray="6 6"/>
+<path id="pLocal" d="M532 150 C600 118,650 110,698 120" stroke="var(--line)" stroke-dasharray="6 6"/>
+<path id="pBle" d="M698 175 C640 205,580 212,532 200" stroke="var(--line)" stroke-dasharray="2 5"/>
+<path id="pCloud" d="M532 290 C590 322,620 332,658 332" stroke="var(--line)" stroke-dasharray="6 6"/>
+</g>
+<text x="270" y="345" font-size="12" style="fill:var(--mute)">USB-C</text>
+<text x="262" y="92" font-size="12" style="fill:var(--mute)">Wi-Fi</text>
+<text x="585" y="104" font-size="12" style="fill:var(--mute)">Local Wi-Fi</text>
+<text x="572" y="232" font-size="12" style="fill:var(--mute)">Bluetooth</text>
+<text x="570" y="350" font-size="12" style="fill:var(--mute)">Internet</text>
+<rect x="38" y="148" width="194" height="124" rx="6" fill="#0c1a2c"/><rect x="22" y="272" width="226" height="12" rx="4" fill="#9aa0a6"/>
+<text x="50" y="170" font-size="13" style="fill:#e6f1fb;font-weight:600">AI workspace</text>
+<g id="lapLines" font-size="11.5" font-family="ui-monospace,Menlo,Consolas,monospace"></g>
+<text x="135" y="305" font-size="13" text-anchor="middle">Laptop or Chromebook</text>
+<rect x="368" y="110" width="164" height="236" rx="6" fill="#151515"/>
+<rect x="418" y="122" width="64" height="30" rx="3" fill="#b8bcc2"/><text x="450" y="142" font-size="12" text-anchor="middle" style="fill:#333;font-weight:600">S31</text>
+<g id="swPorts"></g>
+<rect x="420" y="214" width="60" height="30" rx="2" fill="#0a1a2a"/><text id="bScr" x="450" y="234" font-size="11" text-anchor="middle" style="fill:#7fd4ff">Ready</text>
+<text x="450" y="368" font-size="13" text-anchor="middle">Kit board</text>
+<rect x="698" y="24" width="108" height="196" rx="16" fill="#222"/><rect x="706" y="40" width="92" height="164" rx="4" fill="var(--card)"/>
+<g id="phone" font-size="11"></g>
+<text x="752" y="240" font-size="13" text-anchor="middle">Phone browser</text>
+<rect x="658" y="268" width="220" height="160" rx="6" fill="var(--card)" stroke="var(--line)"/>
+<text x="670" y="290" font-size="13" style="font-weight:600">Cloud dashboard</text>
+<text id="cloudName" x="866" y="290" font-size="11" text-anchor="end" style="fill:var(--mute)">Blynk · ThingSpeak · MQTT</text>
+<line x1="672" y1="400" x2="864" y2="400" stroke="var(--line)"/><line x1="672" y1="306" x2="672" y2="400" stroke="var(--line)"/>
+<polyline id="cloudLine" fill="none" stroke="var(--sig)" stroke-width="2" points=""/>
+<text x="670" y="418" font-size="10.5" style="fill:var(--mute)">Temperature, live</text>
+<g id="pk"></g>
+</svg>
+</div>
+<ol class="steps" id="swSteps"></ol>
+<div class="status" id="swStatus" aria-live="polite"></div>
+</div>
+<figcaption><b>Fig. 4.</b> How the software reaches the board. Pick a mode to see the data move. Readings are sample values.</figcaption>
+<div class="tbl" style="margin-top:22px"><table class="stack">
+<caption>Upload paths</caption>
+<thead><tr><th>Path</th><th>Best for</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>USB-C</td><td>Classrooms, first use, debugging</td><td>Works on any school network; Arduino IDE and ESP-IDF work as normal; serial monitor available</td></tr>
+<tr><td>Wi-Fi</td><td>Boards built into projects, no cable to hand</td><td>Over-the-air update; needs a network the board may join</td></tr>
+</tbody></table></div>
+<p>Arduino and ESP-IDF users can ignore the AI entirely and program the board directly. Tile drivers will ship as a normal library.</p>
+<h3>Three ways to reach the board</h3>
+<div class="mods">
+<article class="mod"><h3><span class="code">L</span>Local</h3><p>The board hosts its own web page. Open it from any phone or laptop browser on the same Wi-Fi, or on the board's own hotspot: live readings, tiles found, on/off controls. USB upload from Chrome or Edge with Web Serial, no driver install.</p><p class="parts">Works with no internet</p></article>
+<article class="mod"><h3><span class="code">W</span>Our AI workspace</h3><p>A web app first, because schools use laptops and Chromebooks. A phone app later if needed; Bluetooth handles Wi-Fi setup from a phone.</p><p class="parts">Open source, like the rest of the software</p></article>
+<article class="mod"><h3><span class="code">C</span>Any IoT platform</h3><p>It is a normal ESP32 underneath, so Blynk, ThingSpeak, Arduino Cloud, MQTT, Node-RED and Home Assistant / ESPHome all work. The AI can write that code too. Matter and Thread for smart-home use.</p><p class="parts">No lock-in to our service</p></article>
+</div>
+<h3>What is open and what is closed</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Part</th><th>Licence</th></tr></thead>
+<tbody>
+<tr><td>Main board and tile PCB designs, case and rail CAD</td><td><b>Closed</b> (our hardware)</td></tr>
+<tr><td>Board firmware, tile drivers, Arduino / ESP-IDF / MicroPython libraries</td><td><b>Open source</b></td></tr>
+<tr><td>AI workspace and web app, local web page, examples and lesson material</td><td><b>Open source</b></td></tr>
+<tr><td>Port pinout, tile ID format and adapter spec</td><td><b>Open</b>, so others can make compatible tiles</td></tr>
+</tbody></table></div>
+
+</section>
+<section id="lights">
+<h2><span class="no">4</span>Status lights</h2>
+<p class="lead">Every port and every tile has a light, so students and teachers can see at a glance what is happening.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Light</th><th>Meaning</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>Off</td><td>Port empty</td><td>None</td></tr>
+<tr><td><span class="dot-amb">●</span> Amber</td><td>Adapter tile with an unknown sensor</td><td>Tell the app what is plugged in</td></tr>
+<tr><td><span class="dot-ok">●</span> Green</td><td>Tile detected and running</td><td>None</td></tr>
+<tr><td><span class="dot-bad">●</span> Red, blinking</td><td>Port fuse tripped (short or overload)</td><td>Remove or fix the tile; the port resets by itself</td></tr>
+</tbody></table></div>
+</section>
+<section id="contact">
+<h2>Get involved</h2>
+<p class="lead">The kit is in development. I am looking for schools, universities and lecturers who would like to pilot it, and for feedback from engineers and educators. Message me on LinkedIn.</p>
+<p>The firmware, libraries, apps and lesson material will be open source.</p>
+</section>
+</main>
+<footer><div class="wrap">Universal ESP32 Kit · Concept preview · Mohammed Olamilekan Aliyu · Concept preview. Figures are concept models; readings shown are sample values.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+
+const st=$('hStatus');
+if(!window.THREE){st.textContent='The 3D model could not load here. The rest of the page still applies.';}
+else{
+const host=$('hero');let W=host.clientWidth,H=host.clientHeight;
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(W,H);host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(40,W/H,0.1,100);camera.position.set(11,12,12);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);controls.target.set(0.6,0,0.6);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*0.48;controls.minDistance=6;controls.maxDistance=30;controls.enableZoom=false;
+scene.add(new THREE.AmbientLight(0xffffff,0.6));const dl=new THREE.DirectionalLight(0xffffff,0.9);dl.position.set(5,10,6);scene.add(dl);const dl2=new THREE.DirectionalLight(0xffffff,0.35);dl2.position.set(-6,5,-5);scene.add(dl2);
+const mat=(c,m)=>new THREE.MeshStandardMaterial({color:c,roughness:m?0.3:0.75,metalness:m?0.85:0.05});
+const box=(w,h,d,c,x,y,z,p,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c,m));o.position.set(x,y,z);(p||scene).add(o);return o;};
+const cyl=(r,h,c,x,y,z,p,m)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,24),mat(c,m));o.position.set(x,y,z);(p||scene).add(o);return o;};
+const cp=(w,h,draw,bg)=>{const c=document.createElement('canvas');c.width=512;c.height=Math.round(512*h/w);const g=c.getContext('2d');const tex=new THREE.CanvasTexture(c);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,transparent:!bg}));m.redraw=(...a)=>{g.clearRect(0,0,c.width,c.height);if(bg){g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);}draw(g,c,...a);tex.needsUpdate=true;};m.redraw();return m;};
+const txt=(t,w,h,fg)=>cp(w,h,(g,c)=>{g.fillStyle=fg;g.font='500 '+Math.round(c.height*0.55)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,c.width/2,c.height/2);});
+const flat=(m,x,y,z,p)=>{m.rotation.set(-Math.PI/2,0,0);m.position.set(x,y,z);(p||scene).add(m);return m;};
+const L=15;box(3.6,0.14,L,0x151515,0,0,0);
+[[-1.55,-L/2+0.25],[1.55,-L/2+0.25],[-1.55,L/2-0.25],[1.55,L/2-0.25]].forEach(([x,z])=>cyl(0.1,0.05,0xc0c0c0,x,0.095,z,null,true));
+box(3.0,0.004,0.7,0x333333,0,0.072,-L/2+0.45);flat(txt('Antenna zone, no copper',2.6,0.22,'#aaaaaa'),0,0.08,-L/2+0.45);
+box(1.8,0.22,1.3,0xb8bcc2,0,0.18,-5.9,null,true);flat(txt('ESP32-S31',1.4,0.3,'#333333'),0,0.295,-5.9);
+box(1.3,0.03,0.8,0x050505,0,0.085,-1.2);
+const screen=cp(1.2,0.72,(g,c,a,b,col)=>{g.fillStyle=col||'#7fd4ff';g.textAlign='center';g.textBaseline='middle';g.font='500 60px sans-serif';g.fillText(a||'Ready',c.width/2,c.height*0.36);g.font='400 44px sans-serif';g.fillText(b||'',c.width/2,c.height*0.72);},'#0a1a2a');flat(screen,0,0.105,-1.2);
+box(0.5,0.2,0.3,0xeeeeee,0,0.16,5.9);
+box(0.3,0.18,0.36,0xf4f4f4,-1.5,0.16,6.1);box(0.3,0.18,0.36,0xf4f4f4,1.5,0.16,6.1);
+[-1.1,0,1.1].forEach(x=>box(0.32,0.12,0.32,0xcccccc,x,0.13,6.9,null,true));
+box(0.55,0.16,0.32,0x9a9a9a,0,0.15,7.36,null,true);
+const Z=[-4.5,-2.3,-0.1,2.1,4.3],ports=[],pl={};[-1,1].forEach(s=>Z.forEach(z=>ports.push({s,z})));
+ports.forEach(({s,z})=>{const x=s*1.25;const ov=cyl(0.28,0.06,0x2c2c2c,x,0.08,z);ov.scale.set(1.1,1,2.2);
+for(let r=0;r<2;r++)for(let c=0;c<4;c++)cyl(0.045,0.05,0xd4a72c,x-0.1+r*0.2,0.11,z-0.33+c*0.22,null,true);
+box(1.0,0.14,0.08,0x555555,s*1.3,0.14,z-0.98);box(1.0,0.14,0.08,0x555555,s*1.3,0.14,z+0.98);
+pl[s+':'+z]=box(0.3,0.08,0.3,0xdddddd,s*0.35,0.1,z);});
+const T=[{n:'SHT40 temp',k:'sht',s:-1,z:[-4.5]},{n:'Gas MQ-2',k:'gas',s:-1,z:[-2.3]},{n:'Relay',k:'relay',s:-1,z:[-0.1]},{n:'Adapter',k:'ad',s:-1,z:[2.1]},{n:'Buzzer',k:'buzz',s:-1,z:[4.3]},{n:'Ultrasonic',k:'us',s:1,z:[-4.5,-2.3]},{n:'IMU motion',k:'imu',s:1,z:[-0.1]},{n:'LED bar',k:'led',s:1,z:[2.1,4.3]}];
+const tiles=[],tleds=[];const Y=0.37,top=0.19;
+T.forEach(t=>{const g=new THREE.Group();const d=t.z.length===2?4.2:2.0;t.cz=t.z.reduce((a,b)=>a+b)/t.z.length;
+box(2.2,0.3,d,0x232323,0,0,0,g);box(2.1,0.04,d-0.1,0x0d0d0d,0,0.17,0,g);const o=t.s*0.45;
+if(t.k==='sht')box(0.3,0.05,0.3,0xf0f0f0,o,top+0.03,0,g);
+if(t.k==='gas'){cyl(0.4,0.5,0x8a8a8a,o,top+0.25,0,g,true);cyl(0.32,0.02,0x444444,o,top+0.51,0,g);}
+if(t.k==='relay'){box(0.65,0.55,0.9,0x2563eb,o,top+0.28,0,g);box(0.3,0.3,0.5,0x16a34a,o+t.s*0.5,top+0.15,0,g);}
+if(t.k==='buzz')cyl(0.35,0.3,0x111111,o,top+0.15,0,g);
+if(t.k==='imu')box(0.35,0.06,0.35,0x111111,o,top+0.03,0,g);
+if(t.k==='ad'){box(0.3,0.38,1.6,0x111111,t.s*0.15,top+0.19,0,g);box(0.4,0.35,0.7,0x16a34a,t.s*0.75,top+0.17,0.45,g);const hc=new THREE.Group();box(0.06,0.85,1.6,0x1d6fd8,0,0,0,hc);[-0.45,0.45].forEach(zz=>{const c=cyl(0.28,0.4,0xc8c8c8,t.s*0.23,0.05,zz,hc,true);c.rotation.z=Math.PI/2;});hc.position.set(t.s*0.15,top+0.8,0);g.add(hc);}
+if(t.k==='us'){[-0.8,0.8].forEach(zz=>{cyl(0.48,0.5,0xc8c8c8,o,top+0.25,zz,g,true);cyl(0.38,0.02,0x555555,o,top+0.51,zz,g);});}
+if(t.k==='led'){t.bulbs=[-1.2,-0.4,0.4,1.2].map((zz,i)=>{const b=cyl(0.15,0.4,[0xff6b6b,0xffd166,0x6bff95,0x6bb8ff][i],o,top+0.2,zz,g);return b;});}
+flat(txt(t.n,1.6,0.26,'#ffffff'),o,top+0.025,d/2-0.3,g);
+const tl=new THREE.Mesh(new THREE.SphereGeometry(0.07,16,16),new THREE.MeshStandardMaterial({color:0x444444}));tl.position.set(-t.s*0.9,top+0.05,-d/2+0.25);g.add(tl);tleds.push(tl);
+g.position.set(t.s*2.75,3.2,t.cz);scene.add(g);tiles.push(g);});
+const lap=new THREE.Group();box(2.6,0.08,1.7,0x9aa0a6,0,0,0,lap,true);const ls=box(2.6,1.6,0.06,0x9aa0a6,0,0.8,-0.85,lap,true);ls.rotation.x=-0.2;
+const lapS=cp(2.4,1.4,(g,c,a,b)=>{g.fillStyle='#e6f1fb';g.textAlign='left';g.textBaseline='top';g.font='500 32px sans-serif';g.fillText(a||'AI workspace',22,20);g.font='400 26px sans-serif';(b||'').split('|').forEach((ln,i)=>g.fillText(ln,22,74+i*36));},'#0c1a2c');
+lapS.position.set(0,0.83,-0.81);lapS.rotation.x=-0.2;lap.add(lapS);lap.position.set(5.8,0.3,9.4);lap.rotation.y=-0.9;scene.add(lap);
+const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0.15,7.9),new THREE.Vector3(0,0.1,8.9),new THREE.Vector3(2.0,0.05,10.0),new THREE.Vector3(4.5,0.25,10.0)]);
+const usb=new THREE.Group();usb.add(new THREE.Mesh(new THREE.TubeGeometry(curve,40,0.07,8,false),mat(0x2b2b2b)));box(0.45,0.14,0.55,0x9a9a9a,0,0.15,7.8,usb,true);scene.add(usb);usb.visible=false;
+const pk=[0,1,2,3,4].map(()=>{const s=new THREE.Mesh(new THREE.SphereGeometry(0.12,16,16),new THREE.MeshBasicMaterial({color:0x5fb4ff,transparent:true,opacity:0}));scene.add(s);return s;});
+const WA=new THREE.Vector3(5.5,1.6,8.8),WB=new THREE.Vector3(0,0.4,-5.9);let mode=null,fT=0,blink=-1;
+const COL={green:0x22c55e,red:0xef4444,amber:0xf59e0b};
+function led(i,c){const t=T[i];t.z.forEach(z=>{const m=pl[t.s+':'+z].material;m.color.setHex(c==='off'?0xdddddd:COL[c]);m.emissive=new THREE.Color(c==='off'?0:COL[c]);m.emissiveIntensity=0.9;});const tm=tleds[i].material;tm.color.setHex(c==='off'?0x444444:COL[c]);tm.emissive=new THREE.Color(c==='off'?0:COL[c]);tm.emissiveIntensity=0.9;blink=c==='red'?i:(blink===i?-1:blink);}
+const LB=T.find(t=>t.k==='led');const bulbs=on=>LB.bulbs.forEach(b=>{b.material.emissive=new THREE.Color(on?b.material.color:0);b.material.emissiveIntensity=on?0.8:0;});
+let tw=[];const now=()=>performance.now()/1000;const tween=(d,u,fn,done)=>tw.push({s:now()+d,d:u,fn,done,f:false});
+const ease=p=>p<0.5?2*p*p:1-Math.pow(-2*p+2,2)/2,lerp=(a,b,p)=>a+(b-a)*p;
+const say=t=>{st.textContent=t;};
+let step=0;const N=T.length;
+function setTile(i,inPlace){const g=tiles[i],t=T[i];g.position.set(t.s*(inPlace?1.85:2.75),inPlace?Y:3.2,t.cz);led(i,inPlace?(t.k==='ad'?'amber':'green'):'off');}
+function showStep(n,animate){tw=[];mode=null;pk.forEach(s=>s.material.opacity=0);bulbs(false);usb.visible=false;
+for(let i=0;i<N;i++){if(i<n-1||(!animate&&i<n))setTile(i,true);else setTile(i,false);}
+if(animate&&n>0){const i=n-1,g=tiles[i],t=T[i];tween(0,0.55,q=>g.position.y=lerp(3.2,Y,q));tween(0.6,0.35,q=>g.position.x=lerp(t.s*2.75,t.s*1.85,q));tween(0.95,0.15,q=>g.position.y=Y-Math.sin(q*Math.PI)*0.04,()=>{led(i,t.k==='ad'?'amber':'green');});}
+step=n;$('hCtr').textContent=`Tile ${n} of ${N}`;
+if(n===0){screen.redraw('Ready','0 tiles');say('Empty board: ten ports, screen, battery, Qwiic sockets and USB-C.');}
+else{const t=T[n-1];screen.redraw(t.n,n+' tiles');say(t.k==='ad'?`Adapter tile clicked in with an HC-SR04 bought online. Its light is amber until the student says what it is.`:`${t.n} tile: drop, slide, click. The board reads its ID chip and the light turns green.`);}}
+let playing=false;
+function play(){if(playing)return;playing=true;showStep(0,false);let i=0;const nxt=()=>{if(!playing)return;i++;showStep(i,true);if(i<N)setTimeout(nxt,1300);else{playing=false;setTimeout(()=>say('Board assembled: 8 tiles on 10 ports. Try an upload or short a port.'),1300);}};setTimeout(nxt,500);}
+$('hPlay').onclick=play;
+$('hFwd').onclick=()=>{playing=false;showStep(Math.min(N,step+1),true);};
+$('hBack').onclick=()=>{playing=false;showStep(Math.max(0,step-1),false);};
+let exploded=false;
+$('hExp').onclick=()=>{playing=false;exploded=!exploded;$('hExp').textContent=exploded?'Assemble':'Explode';tw=[];
+tiles.forEach((g,i)=>{const t=T[i],y0=g.position.y,x0=g.position.x;tween(0,0.6,q=>{g.position.y=lerp(y0,exploded?2.2:Y,q);g.position.x=lerp(x0,exploded?t.s*2.4:t.s*1.85,q);},()=>{if(!exploded)led(i,t.k==='ad'?'amber':'green');else led(i,'off');});});
+say(exploded?'Exploded: each tile lifted off its port. The gold spring pins and grey rails are visible.':'Assembled again.');if(!exploded)step=N;};
+function full(){playing=false;exploded=false;$('hExp').textContent='Explode';for(let i=0;i<N;i++)setTile(i,true);step=N;$('hCtr').textContent=`Tile ${N} of ${N}`;}
+function upload(via){full();tw=[];const isU=via==='usb';usb.visible=true;tween(0,0.6,q=>usb.position.z=isU?lerp(1.5,0,q):lerp(0,1.5,q),()=>{usb.visible=isU;});
+lapS.redraw('AI workspace','> temp on screen|> LED bar shows distance|Writing code...');say('Student types: "show temperature on the screen and light the LED bar as things get closer".');
+tween(1.0,0.01,()=>{},()=>{lapS.redraw('AI workspace','> temp on screen|> LED bar shows distance|'+(isU?'Board on USB':'Board on Wi-Fi')+'. Uploading...');mode=via;fT=now();say(isU?'Uploading down the USB-C cable.':'Uploading over Wi-Fi, no cable.');});
+tween(1.1,isU?2.0:3.0,q=>screen.redraw('Uploading',Math.round(q*100)+'%','#ffd27f'),()=>{mode=null;pk.forEach(s=>s.material.opacity=0);bulbs(true);screen.redraw('22.8 °C','Object 12 cm','#7fe0a0');lapS.redraw('AI workspace','> temp on screen|> LED bar shows distance|Done. Running on board.');say('Running: the screen shows 22.8 °C and the LED bar lights as you get closer. (Sample values.)');});}
+$('hUsb').onclick=()=>upload('usb');$('hWifi').onclick=()=>upload('wifi');
+$('hShort').onclick=()=>{full();tw=[];usb.visible=false;screen.redraw('Running','8 tiles');say('All tiles running…');
+tween(0.8,0.01,()=>{},()=>{led(1,'red');screen.redraw('Port 2 fault','Overcurrent','#ff8a8a');say('Port 2 shorted: its fuse trips. The other nine ports and the ESP32 keep running.');});
+tween(3.0,0.01,()=>{},()=>{led(1,'green');screen.redraw('Running','Port 2 back');say('Fault removed: port 2 resets by itself and turns green again.');});};
+function loop(){requestAnimationFrame(loop);const t=now();tw.forEach(o=>{if(t<o.s)return;const p=Math.min(1,(t-o.s)/o.d);o.fn(ease(p));if(p>=1&&!o.f){o.f=true;o.done&&o.done();}});tw=tw.filter(o=>!o.f);
+if(mode==='usb')pk.forEach((s,i)=>{const q=((t-fT)*0.9+i/5)%1;s.position.copy(curve.getPoint(1-q));s.position.y+=0.15;s.material.opacity=Math.sin(q*Math.PI);});
+if(mode==='wifi')pk.forEach((s,i)=>{const q=((t-fT)*0.6+i/5)%1;s.position.lerpVectors(WA,WB,q);s.position.y+=Math.sin(q*Math.PI)*3;s.material.opacity=Math.sin(q*Math.PI);});
+if(blink>=0){const v=0.3+0.7*(0.5+0.5*Math.sin(t*10));tleds[blink].material.emissiveIntensity=v;T[blink].z.forEach(z=>pl[T[blink].s+':'+z].material.emissiveIntensity=v);}
+controls.update();renderer.render(scene,camera);}
+const ro=new ResizeObserver(()=>{W=host.clientWidth;H=host.clientHeight;renderer.setSize(W,H);camera.aspect=W/H;camera.updateProjectionMatrix();});ro.observe(host);
+showStep(0,false);loop();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(play,600);else{full();say('Board assembled. Use the buttons to step through.');}
+}
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||$('pk')).appendChild(e);return e;};
+$('swPorts').innerHTML=[0,1,2,3,4].map(r=>{const y=r<2?165+r*30:250+(r-2)*30;return [388,500].map(x=>`<rect x="${x}" y="${y}" width="12" height="22" rx="4" fill="#2c2c2c"/><circle cx="${x<450?408:492}" cy="${y+11}" r="4" fill="#22c55e"/>`).join('')}).join('');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let gen=0;const sleep=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,150):ms));
+function send(pathId,rev,col,ms){const my=gen;const p=$(pathId),len=p.getTotalLength();p.setAttribute('stroke',col);const c=el('circle',{r:6,fill:col});const t0=performance.now();ms=reduce?60:(ms||900);
+return new Promise(res=>{const f=now=>{if(my!==gen){c.remove();return res();}const q=Math.min(1,(now-t0)/ms);const pt=p.getPointAtLength((rev?1-q:q)*len);c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);if(q<1)requestAnimationFrame(f);else{c.remove();res();}};requestAnimationFrame(f);});}
+const lap=lines=>{$('lapLines').innerHTML=lines.map((l,i)=>`<text x="50" y="${192+i*16}" style="fill:${l[1]||'#cfe3f7'}">${l[0]}</text>`).join('');};
+const scr=(t,c)=>{const s=$('bScr');s.textContent=t;s.style.fill=c||'#7fd4ff';};
+const phone=rows=>{$('phone').innerHTML=rows.map((r,i)=>`<text x="714" y="${60+i*20}" style="fill:${r[1]||'var(--ink)'};font-weight:${r[2]?600:400}">${r[0]}</text>`).join('');};
+const steps=(arr,on)=>{$('swSteps').innerHTML=arr.map((s,i)=>`<li class="${i<=on?'on':''}">${s}</li>`).join('');};
+const say=t=>$('swStatus').textContent=t;
+function reset(){gen++;$('pk').innerHTML='';['pUsb','pWifi','pLocal','pBle','pCloud'].forEach(id=>$(id).setAttribute('stroke','var(--line)'));lap([['> ready','#8aa']]);scr('Ready');phone([['Kit local page',null,1],['Not connected','var(--mute)']]);$('cloudLine').setAttribute('points','');}
+const BLUE='#1f5fa8',AMB='#d8782a',GRN='#2f7a2a',PUR='#7F77DD';
+async function ai(via){reset();const my=gen;const path=via==='usb'?'pUsb':'pWifi';const S=['Board reports its tiles','Student types the idea','AI writes and builds code',via==='usb'?'Upload down USB-C':'Upload over Wi-Fi','Program runs'];
+steps(S,0);say(`Board sends its tile list to the workspace over ${via==='usb'?'USB':'Wi-Fi'}.`);await send(path,true,AMB);if(my!==gen)return;
+lap([['tiles: SHT40 P1, LED bar P9+P10','#9fe1cb']]);steps(S,1);say('Student types what they want, in plain English.');await sleep(900);if(my!==gen)return;
+lap([['tiles: SHT40 P1, LED bar P9+P10','#9fe1cb'],['> show temp on screen'],['> LED bar when it gets hot']]);await sleep(900);if(my!==gen)return;
+steps(S,2);say('The AI writes the code and builds it.');lap([['> show temp on screen'],['> LED bar when it gets hot'],['writing code...','#ffd27f'],['build OK','#9fe1cb']]);await sleep(1200);if(my!==gen)return;
+steps(S,3);say(via==='usb'?'Uploading down the USB-C cable. Works on any school network.':'Uploading over Wi-Fi. No cable needed.');
+for(let i=0;i<5;i++){scr(`${(i+1)*20}%`,'#ffd27f');await send(path,false,BLUE,500);if(my!==gen)return;}
+steps(S,4);scr('22.8 °C','#7fe0a0');lap([['> show temp on screen'],['> LED bar when it gets hot'],['uploaded. running.','#9fe1cb']]);say('Running. The board shows 22.8 °C. (Sample value.)');}
+async function local(){reset();const my=gen;const S=['Board joins Wi-Fi or makes a hotspot','Phone opens the board address','Live readings stream','Tap a control on the phone','Board switches the relay'];
+steps(S,0);say('The board hosts its own web page. No app, no internet.');scr('kit.local');await sleep(900);if(my!==gen)return;
+steps(S,1);phone([['kit.local',null,1],['Loading...','var(--mute)']]);await send('pLocal',true,BLUE);if(my!==gen)return;
+steps(S,2);say('Readings stream to the phone browser.');let relay=false;
+for(let i=0;i<4;i++){const t=(22.6+i*0.1).toFixed(1);phone([['kit.local',null,1],[`Temp  ${t} °C`],['Gas   OK',GRN],[`Relay ${relay?'ON':'OFF'}`,relay?GRN:'var(--mute)'],['[ Toggle relay ]',BLUE,1]]);scr(`${t} °C`,'#7fe0a0');await send('pLocal',false,BLUE,700);if(my!==gen)return;}
+steps(S,3);say('Student taps Toggle relay on the phone.');await send('pLocal',true,AMB,700);if(my!==gen)return;relay=true;
+steps(S,4);scr('Relay ON','#7fe0a0');phone([['kit.local',null,1],['Temp  22.9 °C'],['Gas   OK',GRN],['Relay ON',GRN],['[ Toggle relay ]',BLUE,1]]);say('The board switches the relay and the phone updates.');}
+async function ble(){reset();const my=gen;const S=['Phone finds the board by Bluetooth','Sends Wi-Fi name and password','Board joins the network','Phone opens the local page'];
+steps(S,0);say('First-time setup from a phone, with no laptop.');phone([['Setup',null,1],['Kit-4F2A found',BLUE]]);scr('BT setup');await send('pBle',true,PUR,800);if(my!==gen)return;
+steps(S,1);phone([['Setup',null,1],['Wi-Fi: School-IoT'],['Password: ••••••'],['[ Send ]',BLUE,1]]);await sleep(700);if(my!==gen)return;await send('pBle',false,PUR,900);if(my!==gen)return;
+steps(S,2);scr('Joining...','#ffd27f');say('The board joins the Wi-Fi.');await sleep(1000);if(my!==gen)return;scr('Online','#7fe0a0');
+steps(S,3);await send('pLocal',true,BLUE);if(my!==gen)return;phone([['kit.local',null,1],['Connected',GRN],['Temp  22.8 °C']]);say('Done. The phone now shows the local page.');}
+async function cloud(){reset();const my=gen;const S=['AI or student adds a cloud library','Board connects to the internet','Sends a reading every minute','Dashboard draws the chart'];
+steps(S,0);lap([['#include &lt;BlynkSimpleEsp32.h&gt;','#9fe1cb'],['// or ThingSpeak.h, PubSubClient'],['send temp every 60 s']]);say('Open libraries: Blynk, ThingSpeak, MQTT, Home Assistant, Arduino Cloud.');await send('pWifi',false,BLUE,700);if(my!==gen)return;
+steps(S,1);scr('Online','#7fe0a0');await sleep(600);if(my!==gen)return;steps(S,2);
+const pts=[];for(let i=0;i<10;i++){const v=22.4+Math.sin(i/2)*0.6+i*0.05;scr(`${v.toFixed(1)} °C`,'#7fe0a0');await send('pCloud',false,GRN,550);if(my!==gen)return;pts.push(`${676+i*20},${392-(v-21.5)*45}`);$('cloudLine').setAttribute('points',pts.join(' '));if(i===1)steps(S,3);say(`Reading ${i+1} sent to the cloud dashboard (sample data, sped up).`);}
+say('The same board works with any platform. Nothing locks you to our service.');}
+const M={usb:()=>ai('usb'),wifi:()=>ai('wifi'),local,ble,cloud};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('primary',x===b));M[b.dataset.m]();});
+reset();steps(['Pick a mode above'],-1);say('Pick a mode to see how the board talks to a laptop, a phone or the cloud.');
+}
+</script>
+</body>
+</html>
