@@ -97,7 +97,7 @@ footer{padding:28px 0 40px;color:var(--faint);font-size:13px}
 </div>
 </div></header>
 <nav class="toc" aria-label="Contents"><div class="wrap"><ol>
-<li><a href="#overview">Overview</a></li><li><a href="#features">1 Features</a></li><li><a href="#tiles">2 Sensors</a></li><li><a href="#code">3 Software</a></li><li><a href="#lights">4 Status lights</a></li><li><a href="#contact">Get involved</a></li>
+<li><a href="#overview">Overview</a></li><li><a href="#features">1 Features</a></li><li><a href="#tiles">2 Sensors</a></li><li><a href="#code">3 Software</a></li><li><a href="#power">4 Power</a></li><li><a href="#lights">5 Status lights</a></li><li><a href="#contact">Get involved</a></li>
 </ol></div></nav>
 <main class="wrap">
 <section id="overview">
@@ -224,8 +224,86 @@ footer{padding:28px 0 40px;color:var(--faint);font-size:13px}
 </tbody></table></div>
 
 </section>
+<section id="power">
+<h2><span class="no">4</span>Power</h2>
+<p class="lead">One USB-C cable powers the board and every sensor. Watch where the power goes from a charger, from the battery, from a weak laptop port, and when a tile is shorted.</p>
+<div class="demo" id="pw">
+<div class="controls" role="group" aria-label="Power modes">
+<button type="button" class="primary" data-pm="usb">USB-C charger</button>
+<button type="button" data-pm="bat">On battery</button>
+<button type="button" data-pm="weak">Weak laptop port</button>
+<button type="button" data-pm="short">Short on a port</button>
+<span class="ctr" id="pwAuto">Auto-playing</span>
+</div>
+<div class="drawing" style="border:0;padding:0">
+<svg id="pwSvg" viewBox="0 0 760 340" role="img" aria-label="Animated power tree: USB-C or battery feed a 5 V rail, port fuses and a 3.3 V regulator">
+<g id="pwEdges" fill="none" stroke-width="3">
+<path id="e-usb" d="M170 57 H210"/><path id="e-chg" d="M95 84 V150"/><path id="e-bat" d="M170 177 H210"/><path id="e-bst" d="M285 150 V84"/><path id="e-path" d="M360 57 H400"/><path id="e-fuse" d="M480 84 V150"/><path id="e-port" d="M480 204 V250"/><path id="e-buck" d="M560 57 H665 V150"/><path id="e-3v3" d="M665 204 V250"/>
+</g>
+<g id="pwNodes"></g>
+<rect x="20" y="236" width="350" height="94" rx="6" fill="var(--soft)" stroke="var(--line)"/>
+<text x="34" y="258" font-size="13" style="font-weight:600" id="pwT1"></text>
+<text x="34" y="280" font-size="12" id="pwT2"></text>
+<rect x="34" y="294" width="250" height="12" rx="3" fill="var(--rule)"/><rect id="pwLoad" x="34" y="294" width="0" height="12" rx="3" fill="#2f7a2a" style="transition:width .6s,fill .4s"/><line id="pwCap" x1="34" y1="290" x2="34" y2="310" stroke="var(--ink)" stroke-width="2" style="transition:all .6s"/>
+<text x="292" y="304" font-size="11" id="pwT3" style="fill:var(--mute)"></text>
+<text x="34" y="324" font-size="11" id="pwT4" style="fill:var(--mute)"></text>
+</svg>
+</div>
+<div class="status" id="pwStatus" aria-live="polite"></div>
+</div>
+<style>
+#pwEdges path{stroke:var(--line);transition:stroke .3s}
+#pwEdges path.on{stroke-dasharray:8 6;animation:pwflow .7s linear infinite}
+#pwEdges path.v5.on{stroke:#d8782a}#pwEdges path.v3.on{stroke:#1d9e75}#pwEdges path.vb.on{stroke:#7F77DD}
+@keyframes pwflow{to{stroke-dashoffset:-14}}
+@media(prefers-reduced-motion:reduce){#pwEdges path.on{animation:none;stroke-dasharray:none}}
+.dot-bad{animation:blinkr 1s steps(2,start) infinite}@keyframes blinkr{to{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.dot-bad{animation:none}}
+</style>
+<script>
+{
+const $=id=>document.getElementById(id);
+const N=[['usb',20,30,150,'USB-C input','5 V in'],['bat',20,150,150,'Li-ion battery','3.7 V'],['bst',210,150,150,'Boost converter','3.7 V to 5 V'],['path',210,30,150,'Power path','USB or battery'],['rail',400,30,160,'5 V rail','Main supply'],['fuse',400,150,160,'10 port fuses','500 mA each'],['port',400,250,160,'Ports: 5 V pin','Relays, servos, MQ-2'],['buck',590,150,150,'3.3 V regulator','Buck, up to 2 A'],['l3',590,250,150,'ESP32, screen','and 3.3 V pin']];
+$('pwNodes').innerHTML=N.map(n=>`<g id="n-${n[0]}"><rect x="${n[1]}" y="${n[2]}" width="${n[3]}" height="54" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.2"/><text x="${n[1]+n[3]/2}" y="${n[2]+23}" font-size="13" text-anchor="middle" style="font-weight:600">${n[4]}</text><text x="${n[1]+n[3]/2}" y="${n[2]+41}" font-size="11.5" text-anchor="middle" style="fill:var(--mute)">${n[5]}</text></g>`).join('');
+const cls={'e-usb':'v5','e-chg':'v5','e-bat':'vb','e-bst':'v5','e-path':'v5','e-fuse':'v5','e-port':'v5','e-buck':'v5','e-3v3':'v3'};
+for(const k in cls)$(k).classList.add(cls[k]);
+const M={
+usb:{on:['e-usb','e-chg','e-path','e-fuse','e-port','e-buck','e-3v3'],t1:'Source: USB-C charger, 5 V',t2:'3 A available · board and tiles using about 0.7 A',load:0.7,cap:3,t4:'Battery charging from USB at the same time',hl:{usb:'#d8782a',bat:'#7F77DD'},st:'Plugged into a charger: 5 V feeds every port and the 3.3 V regulator, and the battery charges.'},
+bat:{on:['e-bat','e-bst','e-path','e-fuse','e-port','e-buck','e-3v3'],t1:'Source: battery, 3.7 V boosted to 5 V',t2:'Cable out · same 5 V and 3.3 V to every port',load:0.7,cap:2,t4:'Screen shows battery level',hl:{bat:'#7F77DD',bst:'#d8782a'},st:'Cable unplugged: the power path switches to the battery with no reset. The boost converter keeps the 5 V rail at 5 V.'},
+weak:{on:['e-usb','e-path','e-fuse','e-port','e-buck','e-3v3'],t1:'Source: old laptop USB-A port, 5 V',t2:'Only 0.5 A available · tiles want 0.7 A',load:0.7,cap:0.5,t4:'Screen: "Low-power USB. Use a charger for gas and servo tiles."',hl:{usb:'#f59e0b',port:'#f59e0b'},st:'The board reads how much current the port offers. On a weak port it warns and limits the heavy tiles instead of crashing; the battery can cover short peaks.'},
+short:{on:['e-usb','e-chg','e-path','e-fuse','e-port','e-buck','e-3v3'],t1:'Source: USB-C charger, 5 V',t2:'Port 2 shorted · its fuse trips, others carry on',load:0.6,cap:3,t4:'Port 2 light blinks red, then recovers when the short is removed',hl:{fuse:'#ef4444'},st:'A short on one tile trips only that port\'s fuse. The 5 V rail, the 3.3 V regulator and the ESP32 never see it.'}};
+let cur='usb',user=false,vis=false;
+function show(k){cur=k;const m=M[k];document.querySelectorAll('#pwEdges path').forEach(p=>p.classList.toggle('on',m.on.includes(p.id)));
+N.forEach(n=>{const r=$('n-'+n[0]).querySelector('rect');const c=m.hl[n[0]];r.setAttribute('stroke',c||'var(--line)');r.setAttribute('stroke-width',c?2.5:1.2);});
+$('pwT1').textContent=m.t1;$('pwT2').textContent=m.t2;$('pwT4').textContent=m.t4;
+const sc=v=>34+250*Math.min(v,3.2)/3.2;$('pwLoad').setAttribute('width',sc(m.load)-34);$('pwLoad').setAttribute('fill',m.load>m.cap?'#d8782a':'#2f7a2a');
+$('pwCap').setAttribute('x1',sc(m.cap));$('pwCap').setAttribute('x2',sc(m.cap));$('pwT3').textContent=`load ${m.load} A / limit ${m.cap} A`;
+$('pwStatus').textContent=m.st;document.querySelectorAll('[data-pm]').forEach(b=>b.classList.toggle('primary',b.dataset.pm===k));}
+document.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{user=true;$('pwAuto').textContent='';show(b.dataset.pm);});
+const io=new IntersectionObserver(es=>es.forEach(e=>vis=e.isIntersecting));io.observe($('pw'));
+const order=['usb','bat','weak','short'];
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(user||!vis)return;show(order[(order.indexOf(cur)+1)%4]);},4500);else $('pwAuto').textContent='';
+show('usb');
+}
+</script>
+
+<figcaption><b>Fig.</b> Power tree, animated. Click a mode to stop on it. Currents shown are estimates.</figcaption>
+<h3>Voltages and current</h3>
+<p>One USB-C cable powers the ESP32, the screen, the lights and every tile. USB brings in <b>5 V</b>; the board makes <b>3.3 V</b> from it. Every port offers both, so each tile uses the one it needs, and the signal pins are always 3.3 V. On battery, a boost converter raises the 3.7 V cell to the same 5 V.</p>
+<div class="tbl"><table class="stack">
+<caption>How much current the USB source can give</caption>
+<thead><tr><th>Plugged into</th><th class="num">Current</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td>Old laptop USB-A port</td><td class="num">0.5 A</td><td>Light tiles only; the board warns and limits heavy tiles</td></tr>
+<tr><td>USB 3 port</td><td class="num">0.9 A</td><td>A typical classroom set</td></tr>
+<tr><td>Laptop USB-C port</td><td class="num">1.5–3 A</td><td>Most sets</td></tr>
+<tr><td>USB-C charger</td><td class="num">3 A</td><td>Everything, including gas sensors, relays and servos</td></tr>
+</tbody></table></div>
+<p>The board reads how much current the USB source offers (through the USB-C CC lines) and shows a warning on its screen when a weak port cannot run the tiles fitted.</p>
+
+</section>
 <section id="lights">
-<h2><span class="no">4</span>Status lights</h2>
+<h2><span class="no">5</span>Status lights</h2>
 <p class="lead">Every port and every tile has a light, so students and teachers can see at a glance what is happening.</p>
 <div class="tbl"><table class="stack">
 <thead><tr><th>Light</th><th>Meaning</th><th>What to do</th></tr></thead>
