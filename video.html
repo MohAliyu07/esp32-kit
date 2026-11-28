@@ -64,9 +64,9 @@ const names=['Blynk','ThingSpeak','MQTT','Home Assistant'];let x=24;g.font='500 
 g.strokeStyle='#cfcfc7';g.lineWidth=2;g.beginPath();g.moveTo(40,320);g.lineTo(490,320);g.moveTo(40,130);g.lineTo(40,320);g.stroke();
 g.strokeStyle='#1f5fa8';g.lineWidth=5;g.beginPath();const n=Math.max(2,Math.floor(p*16));for(let i=0;i<n;i++){const xx=40+i*28,yy=250-Math.sin(i/2.2)*45-i*3;i?g.lineTo(xx,yy):g.moveTo(xx,yy);}g.stroke();
 g.fillStyle='#5b5b55';g.font='400 18px sans-serif';g.fillText('Temperature, live',40,345);},'#ffffff');
-dash.position.set(-6.5,3.2,1.5);dash.material.transparent=true;dash.material.opacity=0;scene.add(dash);
+dash.position.set(-5.2,3.6,0.5);dash.scale.set(1.45,1.45,1.45);dash.material.transparent=true;dash.material.opacity=0;scene.add(dash);
 const cpk=[0,1,2,3].map(()=>{const s=new THREE.Mesh(new THREE.SphereGeometry(0.14,16,16),new THREE.MeshBasicMaterial({color:0x2f7a2a,transparent:true,opacity:0}));scene.add(s);return s;});
-const CA=new THREE.Vector3(0,0.4,-5.9),CB=new THREE.Vector3(-6.5,2.2,1.5);
+const CA=new THREE.Vector3(0,0.4,-5.9),CB=new THREE.Vector3(-5.2,2.2,0.5);
 const WA=new THREE.Vector3(5.5,1.6,8.8),WB=new THREE.Vector3(0,0.4,-5.9);
 const COL={green:0x22c55e,red:0xef4444,amber:0xf59e0b};
 function led(i,c){const t=T[i];t.z.forEach(z=>{const m=pl[t.s+':'+z].material;m.color.setHex(c==='off'?0xdddddd:COL[c]);m.emissive=new THREE.Color(c==='off'?0:COL[c]);m.emissiveIntensity=0.9;});const tm=tleds[i].material;tm.color.setHex(c==='off'?0x444444:COL[c]);tm.emissive=new THREE.Color(c==='off'?0:COL[c]);tm.emissiveIntensity=0.9;}
@@ -74,6 +74,20 @@ const LB=T.find(t=>t.k==='led');const bulbs=on=>LB.bulbs.forEach(b=>{b.material.
 const cl=x=>x<0?0:x>1?1:x,seg=(t,a,b)=>cl((t-a)/(b-a)),ez=p=>p<0.5?2*p*p:1-Math.pow(-2*p+2,2)/2,lp=(a,b,p)=>a+(b-a)*p;
 const DUR=34;
 const CAP=[[0,3.2,'Universal ESP32 Kit','A plug-and-play IoT board for schools, universities and makers'],[3.2,14,'Sensors click in like tiles','The board recognises each one and sets it up automatically'],[14,19.5,'Describe it. The AI writes the code.','Upload by USB-C or Wi-Fi'],[19.5,23.5,'A fuse on every port','One mistake never takes the board down'],[23.5,27.5,'Connects to Blynk, ThingSpeak and more','MQTT · Home Assistant · Arduino Cloud · Node-RED'],[27.5,31,'10 ports · ESP32-S31 · open software','Works with sensors you already own'],[31,34.5,'Mohammed Olamilekan Aliyu','mohaliyu07.github.io/esp32-kit']];
+function sub(t){
+if(t<3.2)return 'An ESP32-S31 board with 10 sensor ports';
+if(t<3.4)return '';
+if(t<14){const i=Math.min(7,Math.floor((t-3.4)/1.3));const n=T[i];return n.k==='ad'?'Adapter tile with an HC-SR04 bought online: amber until named':n.n+' tile drops in, slides, clicks: detected';}
+if(t<15.5)return 'Student types: "light the LED bar as things get closer"';
+if(t<18)return 'The AI writes the code and uploads it over Wi-Fi';
+if(t<19.5)return 'Running: screen shows 22.8 °C and the LED bar lights up';
+if(t<20)return 'All ports running';
+if(t<22.8)return 'Port 2 shorted: only its fuse trips, the rest keep running';
+if(t<23.5)return 'Short removed: port 2 recovers by itself';
+if(t<24.2)return 'The same board connects to IoT platforms';
+if(t<27.5)return 'Live readings stream to a Blynk or ThingSpeak dashboard';
+if(t<31)return 'Any port takes our tiles or sensors you already own';
+return '';}
 let state={};
 function frame(t){
 const up=ez(seg(t,14,15))-ez(seg(t,19,20));const cu=ez(seg(t,23.5,24.5))-ez(seg(t,27,28));const ang=-0.7+t*0.03,dist=26-7*ez(seg(t,0,4))+3*up+4*cu+3*ez(seg(t,27.5,30));const cx=Math.sin(ang)*dist,cz=Math.cos(ang)*dist;camera.position.set(cx+0.5+2*up,lp(17,12,ez(seg(t,0,4)))+up,cz+1+3*up);camera.lookAt(0.6+2.2*up-2.6*cu,-1.4+1.2*cu,0.6+3.2*up+1.5*cu);
@@ -94,9 +108,10 @@ renderer.render(scene,camera);
 ctx.drawImage(renderer.domElement,0,0);
 const cap=CAP.find(c=>t>=c[0]&&t<c[1]);
 if(cap){const a=Math.min(1,seg(t,cap[0],cap[0]+0.4),1-seg(t,cap[1]-0.4,cap[1]));const end=cap===CAP[6];
-ctx.globalAlpha=a;ctx.fillStyle=end?'rgba(20,20,18,0.86)':'rgba(251,251,248,0.92)';const h=end?260:170;const y=end?S/2-h/2:S-h-50;ctx.fillRect(50,y,S-100,h);
-ctx.fillStyle=end?'#ffffff':'#1c1c1a';ctx.textAlign='center';ctx.font=`600 ${end?54:46}px Georgia, serif`;ctx.fillText(cap[2],S/2,y+(end?110:74));
-ctx.fillStyle=end?'#9fc6f0':'#5b5b55';ctx.font=`400 ${end?36:32}px system-ui, sans-serif`;ctx.fillText(cap[3],S/2,y+(end?175:126));ctx.globalAlpha=1;}
+ctx.globalAlpha=a;ctx.fillStyle=end?'rgba(20,20,18,0.86)':'rgba(251,251,248,0.92)';const h=end?260:150;const y=end?S/2-h/2:36;ctx.fillRect(50,y,S-100,h);
+ctx.fillStyle=end?'#ffffff':'#1c1c1a';ctx.textAlign='center';ctx.font=`600 ${end?54:46}px Georgia, serif`;ctx.fillText(cap[2],S/2,y+(end?110:66));
+ctx.fillStyle=end?'#9fc6f0':'#5b5b55';ctx.font=`400 ${end?36:32}px system-ui, sans-serif`;ctx.fillText(cap[3],S/2,y+(end?175:114));ctx.globalAlpha=1;}
+const sb=sub(t);if(sb){ctx.font='500 34px system-ui, sans-serif';const w=Math.min(S-80,ctx.measureText(sb).width+60);ctx.fillStyle='rgba(15,15,14,0.82)';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(S/2-w/2,S-120,w,64,14);else ctx.rect(S/2-w/2,S-120,w,64);ctx.fill();ctx.fillStyle='#ffffff';ctx.textAlign='center';ctx.fillText(sb,S/2,S-77);}
 }
 frame(0);window.__frame=t=>{previewOff=true;frame(t);};
 const msg=document.getElementById('msg'),dlA=document.getElementById('dl');
