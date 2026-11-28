@@ -68,7 +68,7 @@ const DUR=30;
 const CAP=[[0,3.2,'Universal ESP32 Kit','A plug-and-play IoT board for schools, universities and makers'],[3.2,14,'Sensors click in like tiles','The board recognises each one and sets it up automatically'],[14,19.5,'Describe it. The AI writes the code.','Upload by USB-C or Wi-Fi'],[19.5,23.5,'A fuse on every port','One mistake never takes the board down'],[23.5,27,'10 ports · ESP32-S31 · open-source software','Works with sensors you already own'],[27,30.5,'Mohammed Olamilekan Aliyu','mohaliyu07.github.io/esp32-kit']];
 let state={};
 function frame(t){
-const ang=-0.7+t*0.03,dist=27-5*ez(seg(t,0,4))+3*ez(seg(t,23.5,26));const cx=Math.sin(ang)*dist,cz=Math.cos(ang)*dist;camera.position.set(cx+0.5,lp(18,13,ez(seg(t,0,4))),cz+1);camera.lookAt(0.6,-1.2,t>14&&t<19.5?2.4:0.8);
+const up=ez(seg(t,14,15))-ez(seg(t,19,20));const ang=-0.7+t*0.03,dist=26-7*ez(seg(t,0,4))+3*up+3*ez(seg(t,23.5,26));const cx=Math.sin(ang)*dist,cz=Math.cos(ang)*dist;camera.position.set(cx+0.5+2*up,lp(17,12,ez(seg(t,0,4)))+up,cz+1+3*up);camera.lookAt(0.6+2.2*up,-1.4,0.6+3.2*up);
 tiles.forEach((g,i)=>{const tt=T[i];const s0=3.4+i*1.3;const d=ez(seg(t,s0,s0+0.55)),sl=ez(seg(t,s0+0.6,s0+0.95));let y=lp(3.2,Y,d),x=lp(tt.s*2.75,tt.s*1.85,sl);
 if(t>=23.5&&t<27){const e=Math.sin(Math.PI*seg(t,23.6,26.8));y=Y+e*1.8;x=tt.s*(1.85+e*0.55);}
 g.position.set(x,y,tt.cz);const on=t>s0+1.0;let c=on?(tt.k==='ad'?'amber':'green'):'off';if(tt.k==='ad'&&t>14)c='green';if(i===1&&t>20&&t<22.8)c=Math.sin(t*20)>0?'red':'off';if(state[i]!==c){led(i,c);state[i]=c;}});
