@@ -65,7 +65,7 @@ function led(i,c){const t=T[i];t.z.forEach(z=>{const m=pl[t.s+':'+z].material;m.
 const LB=T.find(t=>t.k==='led');const bulbs=on=>LB.bulbs.forEach(b=>{b.material.emissive=new THREE.Color(on?b.material.color:0);b.material.emissiveIntensity=on?0.8:0;});
 const cl=x=>x<0?0:x>1?1:x,seg=(t,a,b)=>cl((t-a)/(b-a)),ez=p=>p<0.5?2*p*p:1-Math.pow(-2*p+2,2)/2,lp=(a,b,p)=>a+(b-a)*p;
 const DUR=30;
-const CAP=[[0,3.2,'Universal ESP32 Kit','A plug-and-play IoT board for schools, universities and makers'],[3.2,14,'Sensors click in like tiles','The board recognises each one and sets it up automatically'],[14,19.5,'Describe it. The AI writes the code.','Upload by USB-C or Wi-Fi'],[19.5,23.5,'A fuse on every port','One mistake never takes the board down'],[23.5,27,'10 ports · ESP32-S31 · open-source software','Works with sensors you already own'],[27,30.5,'Mohammed Olamilekan Aliyu','mohaliyu07.github.io/esp32-kit']];
+const CAP=[[0,3.2,'Universal ESP32 Kit','A plug-and-play IoT board for schools, universities and makers'],[3.2,14,'Sensors click in like tiles','The board recognises each one and sets it up automatically'],[14,19.5,'Describe it. The AI writes the code.','Upload by USB-C or Wi-Fi'],[19.5,23.5,'A fuse on every port','One mistake never takes the board down'],[23.5,27,'10 ports · ESP32-S31 · open software','Works with sensors you already own'],[27,30.5,'Mohammed Olamilekan Aliyu','mohaliyu07.github.io/esp32-kit']];
 let state={};
 function frame(t){
 const up=ez(seg(t,14,15))-ez(seg(t,19,20));const ang=-0.7+t*0.03,dist=26-7*ez(seg(t,0,4))+3*up+3*ez(seg(t,23.5,26));const cx=Math.sin(ang)*dist,cz=Math.cos(ang)*dist;camera.position.set(cx+0.5+2*up,lp(17,12,ez(seg(t,0,4)))+up,cz+1+3*up);camera.lookAt(0.6+2.2*up,-1.4,0.6+3.2*up);
