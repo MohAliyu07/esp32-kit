@@ -68,7 +68,7 @@ const DUR=30;
 const CAP=[[0,3.2,'Universal ESP32 Kit','A plug-and-play IoT board for schools, universities and makers'],[3.2,14,'Sensors click in like tiles','The board recognises each one and sets it up automatically'],[14,19.5,'Describe it. The AI writes the code.','Upload by USB-C or Wi-Fi'],[19.5,23.5,'A fuse on every port','One mistake never takes the board down'],[23.5,27,'10 ports · ESP32-S31 · open-source software','Works with sensors you already own'],[27,30.5,'Mohammed Olamilekan Aliyu','mohaliyu07.github.io/esp32-kit']];
 let state={};
 function frame(t){
-const ang=-0.75+t*0.035,dist=22-6*ez(seg(t,0,4))+2*ez(seg(t,23.5,27));const cx=Math.sin(ang)*dist,cz=Math.cos(ang)*dist;camera.position.set(cx+0.5,lp(15,11,ez(seg(t,0,4))),cz);camera.lookAt(0.8,0,t>14&&t<19.5?2:0.5);
+const ang=-0.7+t*0.03,dist=27-5*ez(seg(t,0,4))+3*ez(seg(t,23.5,26));const cx=Math.sin(ang)*dist,cz=Math.cos(ang)*dist;camera.position.set(cx+0.5,lp(18,13,ez(seg(t,0,4))),cz+1);camera.lookAt(0.6,-1.2,t>14&&t<19.5?2.4:0.8);
 tiles.forEach((g,i)=>{const tt=T[i];const s0=3.4+i*1.3;const d=ez(seg(t,s0,s0+0.55)),sl=ez(seg(t,s0+0.6,s0+0.95));let y=lp(3.2,Y,d),x=lp(tt.s*2.75,tt.s*1.85,sl);
 if(t>=23.5&&t<27){const e=Math.sin(Math.PI*seg(t,23.6,26.8));y=Y+e*1.8;x=tt.s*(1.85+e*0.55);}
 g.position.set(x,y,tt.cz);const on=t>s0+1.0;let c=on?(tt.k==='ad'?'amber':'green'):'off';if(tt.k==='ad'&&t>14)c='green';if(i===1&&t>20&&t<22.8)c=Math.sin(t*20)>0?'red':'off';if(state[i]!==c){led(i,c);state[i]=c;}});
@@ -87,9 +87,9 @@ ctx.globalAlpha=a;ctx.fillStyle=end?'rgba(20,20,18,0.86)':'rgba(251,251,248,0.92
 ctx.fillStyle=end?'#ffffff':'#1c1c1a';ctx.textAlign='center';ctx.font=`600 ${end?54:46}px Georgia, serif`;ctx.fillText(cap[2],S/2,y+(end?110:74));
 ctx.fillStyle=end?'#9fc6f0':'#5b5b55';ctx.font=`400 ${end?36:32}px system-ui, sans-serif`;ctx.fillText(cap[3],S/2,y+(end?175:126));ctx.globalAlpha=1;}
 }
-frame(0);
+frame(0);window.__frame=t=>{previewOff=true;frame(t);};
 const msg=document.getElementById('msg'),dlA=document.getElementById('dl');
-let recording=false;
+let recording=false;var previewOff=false;
 function record(){if(recording)return;recording=true;state={};T.forEach((_,i)=>led(i,'off'));bulbs(false);
 const types=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'];const type=types.find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported(x));
 if(!type){msg.textContent='This browser cannot record video.';recording=false;return;}
@@ -98,7 +98,7 @@ rec.onstop=()=>{const ext=type.startsWith('video/mp4')?'mp4':'webm';const blob=n
 rec.start(500);msg.textContent='Recording… keep this tab visible.';const t0=performance.now();
 const loop=now=>{const t=(now-t0)/1000;frame(Math.min(t,DUR));if(t<DUR)requestAnimationFrame(loop);else setTimeout(()=>rec.stop(),300);};requestAnimationFrame(loop);}
 document.getElementById('rec').onclick=record;
-let pv=performance.now();const prev=now=>{if(!recording)frame(((now-pv)/1000)%DUR);requestAnimationFrame(prev);};requestAnimationFrame(prev);
+let pv=performance.now();const prev=now=>{if(!recording&&!previewOff)frame(((now-pv)/1000)%DUR);requestAnimationFrame(prev);};requestAnimationFrame(prev);
 }
 </script>
 </body>
