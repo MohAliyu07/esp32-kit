@@ -76,6 +76,8 @@ svg{max-width:100%;height:auto;display:block}svg text{font-family:var(--sans);fi
 .dot-ok{color:var(--ok)}.dot-amb{color:var(--amb)}.dot-bad{color:var(--bad)}
 .refs li{margin-bottom:6px;font-size:14.5px}
 footer{padding:28px 0 40px;color:var(--faint);font-size:13px}
+.mini{display:block;width:100%;height:auto;background:var(--soft);border-radius:4px;margin:0 0 12px}
+.mini.big{max-width:860px}
 @media(max-width:760px){.facts,.two{grid-template-columns:1fr}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#lockTile{transition:none!important}}
@@ -121,25 +123,30 @@ footer{padding:28px 0 40px;color:var(--faint);font-size:13px}
 <h2><span class="no">1</span>Features</h2>
 <p class="lead">Built for classrooms first: quick to set up, hard to break, and open to any sensor a student already owns.</p>
 <div class="mods">
-<article class="mod"><h3><span class="code">1</span>Click-lock tiles</h3><p>Sensors come as flat tiles that drop on, slide in and click. No wires, no magnets, and they only fit one way.</p></article>
-<article class="mod"><h3><span class="code">2</span>Knows what you plugged in</h3><p>Each tile identifies itself, so the board sets it up automatically and lights the port green.</p></article>
-<article class="mod"><h3><span class="code">3</span>Protected ports</h3><p>A short on one tile only switches off that port. The rest of the board keeps running and the port recovers by itself.</p></article>
-<article class="mod"><h3><span class="code">4</span>Screen and battery</h3><p>Readings on the board itself, and it runs away from a laptop.</p></article>
-<article class="mod"><h3><span class="code">5</span>USB-C and Wi-Fi upload</h3><p>Program it with a cable or wirelessly, from Arduino, ESP-IDF or the AI workspace.</p></article>
-<article class="mod"><h3><span class="code">6</span>Clean radio design</h3><p>The antenna sits over a clear zone at the board edge for reliable Wi-Fi and Bluetooth.</p></article>
+<article class="mod"><svg class="mini" data-a="lock" viewBox="0 0 280 120" role="img" aria-label="Tile drops, slides and clicks into its rails"></svg><h3><span class="code">1</span>Click-lock tiles</h3><p>Sensors come as flat tiles that drop on, slide in and click. No wires, no magnets, and they only fit one way.</p></article>
+<article class="mod"><svg class="mini" data-a="ident" viewBox="0 0 280 120" role="img" aria-label="Tile clicks in and the board names the sensor"></svg><h3><span class="code">2</span>Knows what you plugged in</h3><p>Each tile identifies itself, so the board sets it up automatically and lights the port green.</p></article>
+<article class="mod"><svg class="mini" data-a="protect" viewBox="0 0 280 120" role="img" aria-label="One port faults while the others stay green"></svg><h3><span class="code">3</span>Protected ports</h3><p>A short on one tile only switches off that port. The rest of the board keeps running and the port recovers by itself.</p></article>
+<article class="mod"><svg class="mini" data-a="power" viewBox="0 0 280 120" role="img" aria-label="Board charges on USB then runs on battery"></svg><h3><span class="code">4</span>Screen and battery</h3><p>Readings on the board itself, and it runs away from a laptop.</p></article>
+<article class="mod"><svg class="mini" data-a="upload" viewBox="0 0 280 120" role="img" aria-label="Code goes by USB cable, then by Wi-Fi"></svg><h3><span class="code">5</span>USB-C and Wi-Fi upload</h3><p>Program it with a cable or wirelessly, from Arduino, ESP-IDF or the AI workspace.</p></article>
+<article class="mod"><svg class="mini" data-a="radio" viewBox="0 0 280 120" role="img" aria-label="Radio waves from the antenna over the clear zone"></svg><h3><span class="code">6</span>Clean radio design</h3><p>The antenna sits over a clear zone at the board edge for reliable Wi-Fi and Bluetooth.</p></article>
 </div>
 </section>
 <section id="tiles">
 <h2><span class="no">2</span>Sensors: three ways to connect</h2>
 <p class="lead">Any port takes any tile. A school can buy our auto-detecting tiles, a student can use sensors they already own, and both can be mixed on one board.</p>
 <div class="mods">
-<article class="mod"><h3><span class="code">T</span>Our own tile</h3><p>A small carrier PCB with the gold pads underneath, an ID chip, a fuse and the sensor on top, all in a case that overhangs the board edge.</p><p class="parts">Detected automatically · green as soon as it clicks in</p>
+<article class="mod"><svg class="mini" data-a="own" viewBox="0 0 280 120" role="img" aria-label="Our tile drops in and is detected"></svg><h3><span class="code">T</span>Our own tile</h3><p>A small carrier PCB with the gold pads underneath, an ID chip, a fuse and the sensor on top, all in a case that overhangs the board edge.</p><p class="parts">Detected automatically · green as soon as it clicks in</p>
 </article>
-<article class="mod"><h3><span class="code">A</span>Adapter tile</h3><p>Female header, screw terminals and a Qwiic socket on one tile. Plug in any sensor bought online: DHT11, HC-SR04, PIR, soil probe, servo, relay modules.</p><p class="parts">Amber until the student says what is attached, then green</p>
+<article class="mod"><svg class="mini" data-a="adapter" viewBox="0 0 280 120" role="img" aria-label="Online sensor plugs into the adapter, amber then green"></svg><h3><span class="code">A</span>Adapter tile</h3><p>Female header, screw terminals and a Qwiic socket on one tile. Plug in any sensor bought online: DHT11, HC-SR04, PIR, soil probe, servo, relay modules.</p><p class="parts">Amber until the student says what is attached, then green</p>
 </article>
-<article class="mod"><h3><span class="code">Q</span>Qwiic sockets</h3><p>Two 4-pin sockets on the main board for Qwiic / STEMMA QT sensors. Several can be daisy-chained on one cable.</p><p class="parts">Found by an I2C address scan · no tile needed</p>
+<article class="mod"><svg class="mini" data-a="qwiic" viewBox="0 0 280 120" role="img" aria-label="Qwiic cables daisy-chain two sensors"></svg><h3><span class="code">Q</span>Qwiic sockets</h3><p>Two 4-pin sockets on the main board for Qwiic / STEMMA QT sensors. Several can be daisy-chained on one cable.</p><p class="parts">Found by an I2C address scan · no tile needed</p>
 </article>
 </div>
+<h3>How a tile connects</h3>
+<p>Each port has eight spring-loaded gold contacts. The ground contact stands slightly taller, so it touches first and the tile can be plugged in while the board is running. The springs keep steady pressure once the tile clicks in.</p>
+<figure style="margin-top:8px"><svg class="mini big" data-a="connector" viewBox="0 0 680 215" role="img" aria-label="Animation of a tile pressing onto spring contacts, ground first, then all eight contacts lighting up"></svg>
+<figcaption><b>Fig.</b> A tile coming down onto the port. Left: side view of the spring pins compressing. Right: the eight contacts lighting up by group.</figcaption></figure>
+
 
 </section>
 <section id="code">
@@ -382,6 +389,57 @@ const M={usb:()=>ai('usb'),wifi:()=>ai('wifi'),local,ble,cloud};
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('primary',x===b));M[b.dataset.m]();});
 reset();steps(['Pick a mode above'],-1);say('Pick a mode to see how the board talks to a laptop, a phone or the cloud.');
 }
+</script>
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const cl=(x)=>x<0?0:x>1?1:x,seg=(t,a,b)=>cl((t-a)/(b-a)),ez=p=>p<0.5?2*p*p:1-Math.pow(-2*p+2,2)/2,lp=(a,b,p)=>a+(b-a)*p;
+const G='#22c55e',R='#ef4444',A='#f59e0b',OFF='#8b8b84',GOLD='#d4a72c',BLUE='#1f5fa8';
+const tx=(x,y,t,o)=>`<text x="${x}" y="${y}" font-size="${(o&&o.s)||12}" ${o&&o.id?`id="${o.id}"`:''} text-anchor="${(o&&o.a)||'middle'}" style="fill:${(o&&o.c)||'var(--ink)'};font-weight:${(o&&o.b)?600:400}">${t}</text>`;
+const board=(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="12" rx="2" fill="#151515"/>`;
+const A_=(s,sel)=>s.querySelector(sel);
+const set=(e,k,v)=>e&&e.setAttribute(k,v);
+const DEF={
+lock:{p:4200,init:s=>{s.innerHTML=board(10,95,260)+`<rect x="138" y="62" width="34" height="6" fill="#777"/><rect x="138" y="62" width="6" height="33" fill="#777"/><g fill="${GOLD}"><rect x="170" y="88" width="6" height="7"/><rect x="190" y="88" width="6" height="7"/><rect x="210" y="88" width="6" height="7"/></g><g id="t"><rect x="146" y="68" width="100" height="20" rx="3" fill="#232323"/><rect x="175" y="52" width="40" height="16" fill="#2563eb"/></g><circle id="c" cx="150" cy="80" r="16" fill="none" stroke="${A}" stroke-width="3" opacity="0"/>`+tx(140,30,'',{id:'l',b:1});},
+draw:(s,t)=>{const d=ez(seg(t,0,0.25)),sl=ez(seg(t,0.3,0.5));const x=lp(50,0,sl),y=lp(-55,0,d);set(A_(s,'#t'),'transform',`translate(${x} ${y})`);const c=seg(t,0.5,0.65);set(A_(s,'#c'),'opacity',c>0&&c<1?1-c:0);set(A_(s,'#c'),'r',10+c*20);A_(s,'#l').textContent=t<0.28?'Drop':t<0.5?'Slide':'Click';}},
+ident:{p:4600,init:s=>{s.innerHTML=board(10,95,260)+`<rect x="95" y="88" width="90" height="8" fill="#2c2c2c"/><g id="t"><rect x="90" y="66" width="100" height="22" rx="3" fill="#232323"/><rect id="chip" x="100" y="70" width="14" height="10" fill="#555"/><rect x="150" y="56" width="20" height="10" fill="#f0f0f0"/></g><circle id="led" cx="215" cy="88" r="6" fill="${OFF}"/><g id="b" opacity="0"><rect x="30" y="10" width="150" height="26" rx="13" fill="var(--sig-l)"/>`+tx(105,28,'SHT40 detected',{c:'var(--sig)',b:1})+`</g>`;},
+draw:(s,t)=>{const d=ez(seg(t,0,0.25));set(A_(s,'#t'),'transform',`translate(0 ${lp(-60,0,d)})`);const pu=seg(t,0.3,0.55);set(A_(s,'#chip'),'fill',pu>0&&pu<1&&Math.sin(pu*Math.PI*6)>0?A:'#555');const on=t>0.55&&t<0.95;set(A_(s,'#led'),'fill',on?G:OFF);set(A_(s,'#b'),'opacity',on?1:0);}},
+protect:{p:5000,init:s=>{let h=board(10,95,260);[50,140,230].forEach((x,i)=>{h+=`<rect x="${x-35}" y="70" width="70" height="25" rx="3" fill="#232323"/><circle id="l${i}" cx="${x}" cy="60" r="7" fill="${G}"/>`});s.innerHTML=h+`<path id="z" d="M146 8 L132 34 H144 L134 56" fill="none" stroke="${A}" stroke-width="3" opacity="0"/>`+tx(140,116,'',{id:'m',s:11});},
+draw:(s,t)=>{const hit=t>0.25&&t<0.72;set(A_(s,'#z'),'opacity',t>0.2&&t<0.32?1:0);set(A_(s,'#l1'),'fill',hit?(Math.sin(t*60)>0?R:'#7a1e1a'):G);A_(s,'#m').textContent=hit?'Port 2 off, others keep running':t>=0.72?'Fault cleared: port 2 back':'All ports running';}},
+power:{p:6000,init:s=>{s.innerHTML=`<rect x="70" y="30" width="140" height="70" rx="4" fill="#151515"/><rect x="100" y="42" width="80" height="34" rx="2" fill="#0a1a2a"/>`+tx(140,64,'22.8 °C',{id:'v',c:'#7fd4ff',b:1})+`<rect x="226" y="40" width="34" height="18" rx="3" fill="none" stroke="var(--ink)" stroke-width="1.5"/><rect x="260" y="45" width="3" height="8" fill="var(--ink)"/><rect id="bl" x="229" y="43" width="20" height="12" fill="${G}"/>`+tx(243,76,'',{id:'bt',s:11})+`<g id="u"><rect x="30" y="80" width="30" height="12" rx="2" fill="#9a9a9a"/><rect x="0" y="83" width="30" height="6" fill="#2b2b2b"/></g>`;},
+draw:(s,t)=>{const plugged=t<0.5;set(A_(s,'#u'),'transform',`translate(${plugged?lp(-40,0,ez(seg(t,0,0.12))):lp(0,-45,ez(seg(t,0.5,0.62)))} 0)`);const lv=plugged?lp(0.3,1,seg(t,0.1,0.5)):lp(1,0.6,seg(t,0.55,1));set(A_(s,'#bl'),'width',28*lv);set(A_(s,'#bl'),'fill',lv<0.4?A:G);A_(s,'#bt').textContent=plugged?'Charging':'On battery';A_(s,'#v').textContent=(22.6+0.4*Math.sin(t*Math.PI*4)).toFixed(1)+' °C';}},
+upload:{p:5200,init:s=>{s.innerHTML=`<rect x="10" y="30" width="80" height="52" rx="4" fill="#0c1a2c"/><rect x="2" y="82" width="96" height="6" rx="2" fill="#9aa0a6"/><rect x="190" y="30" width="70" height="70" rx="4" fill="#151515"/><rect x="205" y="38" width="40" height="18" rx="2" fill="#b8bcc2"/><path id="cab" d="M98 85 C140 110,170 110,190 90" fill="none" stroke="#2b2b2b" stroke-width="3"/><g id="w" fill="none" stroke="${BLUE}" stroke-width="2.5"><path d="M130 40 Q140 30 150 40"/><path d="M124 34 Q140 18 156 34"/><path d="M118 28 Q140 6 162 28"/></g><circle id="d" r="5" fill="${BLUE}"/>`+tx(50,60,'code',{c:'#cfe3f7',s:11})+tx(140,116,'',{id:'m',b:1,s:11});s._p=A_(s,'#cab');},
+draw:(s,t)=>{const usb=t<0.5;set(A_(s,'#cab'),'opacity',usb?1:0.15);const d=A_(s,'#d');if(usb){const q=(t*6)%1,pt=s._p.getPointAtLength(q*s._p.getTotalLength());set(d,'cx',pt.x);set(d,'cy',pt.y);set(d,'opacity',1);}else set(d,'opacity',0);[...A_(s,'#w').children].forEach((p,i)=>set(p,'opacity',usb?0.1:(Math.sin(t*30-i)>0?1:0.25)));A_(s,'#m').textContent=usb?'Upload by USB-C':'Upload by Wi-Fi';}},
+radio:{p:3000,init:s=>{s.innerHTML=`<defs><pattern id="hx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#888" stroke-width="1"/></pattern></defs><rect x="60" y="60" width="160" height="50" rx="3" fill="#151515"/><rect x="90" y="48" width="100" height="24" fill="url(#hx)" stroke="#888"/><rect x="110" y="66" width="60" height="22" fill="#b8bcc2"/>`+[0,1,2].map(i=>`<circle id="r${i}" cx="140" cy="55" r="10" fill="none" stroke="${BLUE}" stroke-width="2"/>`).join('')+tx(140,104,'No copper under the antenna',{c:'#ddd',s:10});},
+draw:(s,t)=>{[0,1,2].forEach(i=>{const q=(t+i/3)%1;set(A_(s,'#r'+i),'r',8+q*55);set(A_(s,'#r'+i),'opacity',1-q);});}},
+own:{p:4200,init:s=>{s.innerHTML=board(10,95,260)+`<rect x="95" y="88" width="90" height="8" fill="#2c2c2c"/><g id="t"><rect x="90" y="66" width="100" height="22" rx="3" fill="#232323"/><rect x="100" y="70" width="14" height="10" fill="#555"/>`+tx(107,62,'ID',{s:10,c:'var(--mute)'})+`<rect x="140" y="50" width="30" height="16" fill="#1d4ed8"/></g><circle id="led" cx="215" cy="88" r="6" fill="${OFF}"/>`+tx(140,24,'',{id:'m',b:1});},
+draw:(s,t)=>{set(A_(s,'#t'),'transform',`translate(0 ${lp(-60,0,ez(seg(t,0,0.3)))})`);const on=t>0.38&&t<0.95;set(A_(s,'#led'),'fill',on?G:OFF);A_(s,'#m').textContent=on?'Auto-detected':'';}},
+adapter:{p:5600,init:s=>{s.innerHTML=board(10,95,260)+`<rect x="80" y="70" width="120" height="25" rx="3" fill="#232323"/><rect x="110" y="62" width="30" height="10" fill="#111"/><rect x="165" y="62" width="20" height="10" fill="#16a34a"/><g id="hc"><rect x="112" y="24" width="4" height="40" fill="#1d6fd8"/><rect x="116" y="30" width="16" height="10" rx="5" fill="#c8c8c8"/><rect x="116" y="46" width="16" height="10" rx="5" fill="#c8c8c8"/></g><circle id="led" cx="225" cy="88" r="6" fill="${OFF}"/><g id="b" opacity="0"><rect x="150" y="8" width="118" height="26" rx="13" fill="var(--sig-l)"/>`+tx(209,26,'"It\'s an HC-SR04"',{c:'var(--sig)',s:11,b:1})+`</g>`;},
+draw:(s,t)=>{set(A_(s,'#hc'),'transform',`translate(0 ${lp(-40,0,ez(seg(t,0,0.25)))})`);set(A_(s,'#led'),'fill',t<0.3?OFF:t<0.62?A:t<0.95?G:OFF);set(A_(s,'#b'),'opacity',t>0.42&&t<0.95?1:0);}},
+qwiic:{p:5200,init:s=>{s.innerHTML=`<rect x="10" y="40" width="70" height="60" rx="3" fill="#151515"/><rect x="66" y="62" width="14" height="12" fill="#f4f4f4"/><rect x="140" y="50" width="40" height="34" rx="2" fill="#c0262d"/><rect x="216" y="50" width="40" height="34" rx="2" fill="#7a2ea8"/><path id="c1" d="M80 68 C105 68,115 67,140 67" fill="none" stroke="#222" stroke-width="3"/><path id="c2" d="M180 67 C195 67,200 67,216 67" fill="none" stroke="#222" stroke-width="3"/><circle id="d" r="4" fill="${BLUE}"/>`+tx(160,104,'BME280',{s:10,c:'var(--mute)'})+tx(236,104,'Light',{s:10,c:'var(--mute)'})+tx(140,24,'',{id:'m',b:1});s._a=A_(s,'#c1');s._b=A_(s,'#c2');[s._a,s._b].forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p._L=L;});},
+draw:(s,t)=>{s._a.style.strokeDashoffset=s._a._L*(1-ez(seg(t,0,0.25)));s._b.style.strokeDashoffset=s._b._L*(1-ez(seg(t,0.3,0.5)));const d=A_(s,'#d');if(t>0.55&&t<0.95){const q=(t*5)%1;const x=lp(80,216,q);set(d,'cx',x);set(d,'cy',67);set(d,'opacity',1);}else set(d,'opacity',0);A_(s,'#m').textContent=t>0.55?'Found: 0x77, 0x23':'Plug in, daisy-chain';}},
+connector:{p:7000,init:s=>{const pins=[{x:90,h:46,c:'#888780',n:'Ground'},{x:130,h:40,c:'#b8650f',n:'Power'},{x:170,h:40,c:'#7F77DD',n:'Data bus'},{x:210,h:40,c:BLUE,n:'Signal'}];s._pins=pins;
+let h=`<rect x="40" y="170" width="240" height="14" fill="#151515"/>`+tx(160,204,'Side view: spring pins in the port',{s:11,c:'var(--mute)'});
+pins.forEach((p,i)=>{h+=`<rect x="${p.x-9}" y="${170-26}" width="18" height="26" fill="#3a3a3a"/><polyline id="sp${i}" fill="none" stroke="#999" stroke-width="1.5"/><rect id="pl${i}" x="${p.x-5}" width="10" rx="2" fill="${GOLD}"/>`;});
+h+=`<g id="tile"><rect x="50" y="40" width="220" height="40" rx="4" fill="#232323"/>${pins.map(p=>`<rect x="${p.x-11}" y="78" width="22" height="5" fill="${GOLD}"/>`).join('')}</g>`;
+const grid=[['Power','#b8650f'],['Ground','#888780'],['Power','#b8650f'],['Data bus','#7F77DD'],['Data bus','#7F77DD'],['Signal',BLUE],['Signal',BLUE],['ID','#2f7a2a']];
+h+=`<rect x="380" y="20" width="200" height="170" rx="50" fill="none" stroke="var(--line)" stroke-width="1.5"/>`;
+grid.forEach((g,i)=>{const col=i<4?0:1,row=i%4;h+=`<circle id="g${i}" cx="${450+col*60}" cy="${50+row*36}" r="12" fill="${GOLD}" opacity="0.35"/>`;});
+h+=tx(480,204,'Top view: 8 contacts per port',{s:11,c:'var(--mute)'});
+h+=`<g font-size="11">${[['Power','#b8650f'],['Ground','#888780'],['Data bus','#7F77DD'],['Signals','#1f5fa8'],['ID','#2f7a2a']].map((g,i)=>`<rect x="${598}" y="${36+i*28}" width="10" height="10" fill="${g[1]}"/><text x="612" y="${45+i*28}" style="fill:var(--ink)">${g[0]}</text>`).join('')}</g>`;
+h+=tx(160,22,'',{id:'m',b:1});s.innerHTML=h;s._grid=grid;},
+draw:(s,t)=>{const drop=ez(seg(t,0.05,0.4));const ty=lp(0,64,drop);set(A_(s,'#tile'),'transform',`translate(0 ${ty})`);const padY=83+ty;
+s._pins.forEach((p,i)=>{const free=170-26-p.h+26;let top=Math.max(170-26-(p.h-26)-0,0);top=170-p.h;const pr=Math.max(top,padY);const plH=14;set(A_(s,'#pl'+i),'y',pr);set(A_(s,'#pl'+i),'height',plH);let pts=[];const y0=pr+plH,y1=170;for(let k=0;k<=8;k++)pts.push(`${p.x+(k%2?5:-5)},${lp(y0,y1,k/8)}`);set(A_(s,'#sp'+i),'points',pts.join(' '));set(A_(s,'#pl'+i),'fill',padY>=top-0.5?p.c:GOLD);});
+const gOn=padY>=170-46-0.5,allOn=padY>=170-40-0.5;s._grid.forEach((g,i)=>{const on=(g[0]==='Ground'&&gOn)||allOn;set(A_(s,'#g'+i),'fill',on?g[1]:GOLD);set(A_(s,'#g'+i),'opacity',on?1:0.35);});
+A_(s,'#m').textContent=!gOn?'Tile coming down':!allOn?'Ground touches first: safe hot-plug':t<0.9?'All 8 contacts made, springs keep pressure':'';}}
+};
+const minis=[...document.querySelectorAll('svg.mini[data-a]')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+minis.forEach(s=>{const d=DEF[s.dataset.a];if(!d)return;try{d.init(s);d.draw(s,reduce?0.7:0);s._d=d;s._vis=false;}catch(e){}});
+if(!reduce){const io=new IntersectionObserver(es=>es.forEach(e=>e.target._vis=e.isIntersecting));minis.forEach(s=>io.observe(s));
+const t0=performance.now();const tick=now=>{minis.forEach(s=>{if(s._vis&&s._d){try{s._d.draw(s,((now-t0)%s._d.p)/s._d.p);}catch(e){}}});requestAnimationFrame(tick);};requestAnimationFrame(tick);}
+}
+
 </script>
 </body>
 </html>
