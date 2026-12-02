@@ -86,20 +86,48 @@ footer{padding:28px 0 40px;color:var(--faint);font-size:13px}
 </head>
 <body>
 <header class="top"><div class="wrap">
-<p class="kicker">Concept preview · Version 1</p>
-<h1>Universal ESP32 Kit: a 10-port plug-and-play IoT trainer board with click-lock sensor tiles</h1>
-<p class="author"><strong>Mohammed Olamilekan Aliyu</strong> · Electronics Engineer · Hatfield, Hertfordshire · November 2026</p>
-<p class="summary">The Universal ESP32 Kit is a development board for schools, universities and makers. Sensors come as flat tiles that drop onto a port, slide into two rails and click. Each tile carries an ID chip, so the board knows what was plugged in and loads the driver itself. Students then describe what they want in plain English and an AI workspace writes the code and uploads it over USB-C or Wi-Fi. Any sensor bought online also works, through an adapter tile or the Qwiic sockets. Every port has its own fuse and status light, so one shorted tile never takes the board down. This page shows the concept in 3D and how the software works.</p>
+<p class="kicker">Concept preview · Updated December 2026</p>
+<h1>Universal ESP32 Kit: an 8-port plug-and-play IoT trainer board with click-lock sensor tiles</h1>
+<p class="author"><strong>Mohammed Olamilekan Aliyu</strong> · Electronics Engineer · Hatfield, Hertfordshire · November 2026, updated December 2026</p>
+<p class="summary">The Universal ESP32 Kit is a development board for schools, universities and makers. Sensors come as flat tiles that drop onto a port, slide into two rails and click. Each tile carries an ID chip, so the board knows what was plugged in and loads the driver itself. Students then describe what they want in plain English and an AI workspace writes the code and uploads it over USB-C or Wi-Fi. Any sensor bought online also works, through an adapter tile or the Qwiic sockets. Every port has its own current-limited power switch and status light, so one shorted tile never takes the board down. The PCB design is now finished and the first prototypes are being prepared. This page shows the latest progress, the concept in 3D and how the software works.</p>
 <div class="facts">
-<div class="fact"><span class="big">10 ports</span><span class="sub">two columns of five; double-width tiles span two ports for bigger sensors.</span></div>
+<div class="fact"><span class="big">8 ports</span><span class="sub">four on each side; double-width tiles span two ports for bigger sensors.</span></div>
 <div class="fact"><span class="big">ESP32-S31</span><span class="sub">dual-core RISC-V with Wi-Fi 6, Bluetooth 5.4, Thread and Zigbee.</span></div>
 <div class="fact"><span class="big">Three ways to connect</span><span class="sub">our ID-chip tiles, an adapter tile for any online sensor, and two Qwiic sockets.</span></div>
 </div>
 </div></header>
 <nav class="toc" aria-label="Contents"><div class="wrap"><ol>
-<li><a href="#overview">Overview</a></li><li><a href="#features">1 Features</a></li><li><a href="#tiles">2 Sensors</a></li><li><a href="#code">3 Software</a></li><li><a href="#power">4 Power</a></li><li><a href="#lights">5 Status lights</a></li><li><a href="#contact">Get involved</a></li>
+<li><a href="#update">Update</a></li><li><a href="#overview">Overview</a></li><li><a href="#features">1 Features</a></li><li><a href="#tiles">2 Sensors</a></li><li><a href="#code">3 Software</a></li><li><a href="#power">4 Power</a></li><li><a href="#lights">5 Status lights</a></li><li><a href="#contact">Get involved</a></li>
 </ol></div></nav>
 <main class="wrap">
+<section id="update">
+<h2>Development update: December 2026</h2>
+<p class="lead">The concept on this page is now a real 4-layer PCB. The schematic, the layout and a full design review are finished, and the first prototypes are being prepared for assembly.</p>
+<figure>
+<div class="two">
+<img src="img/pcb-render-full.jpg" alt="3D render of the Universal ESP32 Kit PCB: a blue board with a 2.4 inch screen in the middle and four sensor ports on each side" style="width:100%;height:auto;border-radius:6px;display:block" loading="lazy">
+<img src="img/pcb-render-closeup.jpg" alt="Close-up render of the PCB showing the screen, the spring-pin sensor ports and the ESP32-S31 module footprint" style="width:100%;height:auto;border-radius:6px;display:block" loading="lazy">
+</div>
+<figcaption><b>Fig. U1.</b> 3D renders of the PCB design. The ESP32-S31 module appears as its footprint only, because no 3D model exists for it yet.</figcaption>
+</figure>
+<h3>What changed from the concept</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Area</th><th>Concept</th><th>PCB design</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Sensor ports</td><td>10, in two columns</td><td>8, four on each side</td><td>Every port gets its own GPIO pins and its own protection, with no expander chip in between</td></tr>
+<tr><td>Power</td><td>USB-C and a Li-ion battery</td><td>USB-C, a 7–24 V DC jack or a 5 V screw terminal; no battery</td><td>In a classroom, a fixed supply is simpler and safer</td></tr>
+<tr><td>Port protection</td><td>A fuse on every port</td><td>A current-limited power switch on every port, off at boot, plus ESD protection on the signal lines</td><td>A fault stays on one port, and nothing powers up until the firmware switches it on</td></tr>
+<tr><td>Screen</td><td>Small screen</td><td>2.4" colour display</td><td>Readings without a laptop</td></tr>
+<tr><td>Board</td><td>Not fixed</td><td>4 layers, 70 × 150 mm</td><td>Room for 8 ports, the display, USB and two power converters, over a solid ground plane</td></tr>
+</tbody></table></div>
+<h3>Where it stands</h3>
+<ul>
+<li>The design-rule check is clean, and the schematic and PCB match.</li>
+<li>The ESP32-S31 modules are on pre-order, and the first boards will be assembled as soon as they arrive.</li>
+<li>Next: first power-on and bring-up, then current-limit and thermal testing. Results will be shared here and on LinkedIn.</li>
+<li>The sensor tiles, the tile ID chip, the adapter tile and the AI workspace shown further down this page are still concept work.</li>
+</ul>
+</section>
 <section id="overview">
 <h2>The kit at a glance</h2>
 <p class="lead">Press Play to assemble the board one tile at a time, then upload a program. Step moves one stage at a time, Explode lifts every tile off its port, and you can drag to rotate.</p>
@@ -117,7 +145,7 @@ footer{padding:28px 0 40px;color:var(--faint);font-size:13px}
 <div class="stage" id="hero" aria-hidden="true"></div>
 <div class="status" id="hStatus" aria-live="polite">Loading the 3D model…</div>
 </div>
-<figcaption><b>Fig. 1.</b> Version 1 board, 3D concept (not to exact scale). From the top: antenna zone, ESP32-S31 module, ten ports in two columns with the screen between rows two and three, then battery, two Qwiic sockets, Boot / User / Reset buttons and USB-C. Tiles shown: SHT40 temperature, MQ-2 gas, relay, adapter with an HC-SR04, buzzer, double-width ultrasonic, IMU and double-width LED bar.</figcaption>
+<figcaption><b>Fig. 1.</b> 3D concept of the board (not to exact scale; see Fig. U1 for the real PCB). From the top: antenna zone, ESP32-S31 module, eight ports, four on each side of the screen, then Boot / User / Reset buttons, two Qwiic sockets, the DC jack, USB-C and the 5 V screw terminal. Tiles shown: SHT40 temperature, MQ-2 gas, relay, adapter with an HC-SR04, double-width ultrasonic and double-width LED bar.</figcaption>
 </section>
 <section id="features">
 <h2><span class="no">1</span>Features</h2>
@@ -125,8 +153,8 @@ footer{padding:28px 0 40px;color:var(--faint);font-size:13px}
 <div class="mods">
 <article class="mod"><svg class="mini" data-a="lock" viewBox="0 0 280 120" role="img" aria-label="Tile drops, slides and clicks into its rails"></svg><h3><span class="code">1</span>Click-lock tiles</h3><p>Sensors come as flat tiles that drop on, slide in and click. No wires, no magnets, and they only fit one way.</p></article>
 <article class="mod"><svg class="mini" data-a="ident" viewBox="0 0 280 120" role="img" aria-label="Tile clicks in and the board names the sensor"></svg><h3><span class="code">2</span>Knows what you plugged in</h3><p>Each tile identifies itself, so the board sets it up automatically and lights the port green.</p></article>
-<article class="mod"><svg class="mini" data-a="protect" viewBox="0 0 280 120" role="img" aria-label="One port faults while the others stay green"></svg><h3><span class="code">3</span>Protected ports</h3><p>A short on one tile only switches off that port. The rest of the board keeps running and the port recovers by itself.</p></article>
-<article class="mod"><svg class="mini" data-a="power" viewBox="0 0 280 120" role="img" aria-label="Board charges on USB then runs on battery"></svg><h3><span class="code">4</span>Screen and battery</h3><p>Readings on the board itself, and it runs away from a laptop.</p></article>
+<article class="mod"><svg class="mini" data-a="protect" viewBox="0 0 280 120" role="img" aria-label="One port faults while the others stay green"></svg><h3><span class="code">3</span>Protected ports</h3><p>A short on one tile only switches off that port. The rest of the board keeps running, and the port comes back once the fault is cleared.</p></article>
+<article class="mod"><svg class="mini" data-a="power" viewBox="0 0 280 120" role="img" aria-label="Three power inputs taking turns to feed the board"></svg><h3><span class="code">4</span>Screen and three power inputs</h3><p>Readings on the board itself, and it runs from USB-C, a 7–24 V DC jack or a protected 5 V terminal.</p></article>
 <article class="mod"><svg class="mini" data-a="upload" viewBox="0 0 280 120" role="img" aria-label="Code goes by USB cable, then by Wi-Fi"></svg><h3><span class="code">5</span>USB-C and Wi-Fi upload</h3><p>Program it with a cable or wirelessly, from Arduino, ESP-IDF or the AI workspace.</p></article>
 <article class="mod"><svg class="mini" data-a="radio" viewBox="0 0 280 120" role="img" aria-label="Radio waves from the antenna over the clear zone"></svg><h3><span class="code">6</span>Clean radio design</h3><p>The antenna sits over a clear zone at the board edge for reliable Wi-Fi and Bluetooth.</p></article>
 </div>
@@ -226,27 +254,25 @@ footer{padding:28px 0 40px;color:var(--faint);font-size:13px}
 </section>
 <section id="power">
 <h2><span class="no">4</span>Power</h2>
-<p class="lead">One USB-C cable powers the board and every sensor. Watch where the power goes from a charger, from the battery, from a weak laptop port, and when a tile is shorted.</p>
+<p class="lead">The board runs from USB-C, a DC jack or a 5 V screw terminal. Watch where the power goes from each input, and what happens when a tile is shorted.</p>
 <div class="demo" id="pw">
 <div class="controls" role="group" aria-label="Power modes">
-<button type="button" class="primary" data-pm="usb">USB-C charger</button>
-<button type="button" data-pm="bat">On battery</button>
-<button type="button" data-pm="weak">Weak laptop port</button>
+<button type="button" class="primary" data-pm="usb">USB-C</button>
+<button type="button" data-pm="dc">DC jack</button>
+<button type="button" data-pm="term">5 V terminal</button>
 <button type="button" data-pm="short">Short on a port</button>
 <span class="ctr" id="pwAuto">Auto-playing</span>
 </div>
 <div class="drawing" style="border:0;padding:0">
-<svg id="pwSvg" viewBox="0 0 760 340" role="img" aria-label="Animated power tree: USB-C or battery feed a 5 V rail, port fuses and a 3.3 V regulator">
+<svg id="pwSvg" viewBox="0 0 760 340" role="img" aria-label="Animated power tree: USB-C, a DC jack through a buck converter, or a 5 V terminal feed a 5 V rail, per-port switches and a 3.3 V buck converter">
 <g id="pwEdges" fill="none" stroke-width="3">
-<path id="e-usb" d="M170 57 H210"/><path id="e-chg" d="M95 84 V150"/><path id="e-bat" d="M170 177 H210"/><path id="e-bst" d="M285 150 V84"/><path id="e-path" d="M360 57 H400"/><path id="e-fuse" d="M480 84 V150"/><path id="e-port" d="M480 204 V250"/><path id="e-buck" d="M560 57 H665 V150"/><path id="e-3v3" d="M665 204 V250"/>
+<path id="e-usb" d="M170 47 H400"/><path id="e-dc" d="M170 117 H210"/><path id="e-buck5" d="M360 117 H380 V70 H400"/><path id="e-term" d="M170 187 H380 V70"/><path id="e-sw" d="M480 84 V150"/><path id="e-port" d="M480 204 V250"/><path id="e-buck" d="M560 57 H665 V150"/><path id="e-3v3" d="M665 204 V250"/>
 </g>
 <g id="pwNodes"></g>
 <rect x="20" y="236" width="350" height="94" rx="6" fill="var(--soft)" stroke="var(--line)"/>
 <text x="34" y="258" font-size="13" style="font-weight:600" id="pwT1"></text>
 <text x="34" y="280" font-size="12" id="pwT2"></text>
-<rect x="34" y="294" width="250" height="12" rx="3" fill="var(--rule)"/><rect id="pwLoad" x="34" y="294" width="0" height="12" rx="3" fill="#2f7a2a" style="transition:width .6s,fill .4s"/><line id="pwCap" x1="34" y1="290" x2="34" y2="310" stroke="var(--ink)" stroke-width="2" style="transition:all .6s"/>
-<text x="292" y="304" font-size="11" id="pwT3" style="fill:var(--mute)"></text>
-<text x="34" y="324" font-size="11" id="pwT4" style="fill:var(--mute)"></text>
+<text x="34" y="306" font-size="11" id="pwT4" style="fill:var(--mute)"></text>
 </svg>
 </div>
 <div class="status" id="pwStatus" aria-live="polite"></div>
@@ -263,43 +289,33 @@ footer{padding:28px 0 40px;color:var(--faint);font-size:13px}
 <script>
 {
 const $=id=>document.getElementById(id);
-const N=[['usb',20,30,150,'USB-C input','5 V in'],['bat',20,150,150,'Li-ion battery','3.7 V'],['bst',210,150,150,'Boost converter','3.7 V to 5 V'],['path',210,30,150,'Power path','USB or battery'],['rail',400,30,160,'5 V rail','Main supply'],['fuse',400,150,160,'10 port fuses','500 mA each'],['port',400,250,160,'Ports: 5 V pin','Relays, servos, MQ-2'],['buck',590,150,150,'3.3 V regulator','Buck, up to 2 A'],['l3',590,250,150,'ESP32, screen','and 3.3 V pin']];
+const N=[['usb',20,20,150,'USB-C input','5 V · TVS protected'],['dc',20,90,150,'DC jack','7–24 V · TVS protected'],['term',20,160,150,'5 V screw terminal','Overvoltage protected'],['buck5',210,90,150,'Buck converter','7–24 V to 5 V'],['rail',400,30,160,'5 V rail','Main supply'],['sw',400,150,160,'8 port switches','Current-limited, off at boot'],['port',400,250,160,'Ports: 5 V pin','Relays, servos, MQ-2'],['buck',590,150,150,'3.3 V buck','From the 5 V rail'],['l3',590,250,150,'ESP32, screen','and 3.3 V pin']];
 $('pwNodes').innerHTML=N.map(n=>`<g id="n-${n[0]}"><rect x="${n[1]}" y="${n[2]}" width="${n[3]}" height="54" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.2"/><text x="${n[1]+n[3]/2}" y="${n[2]+23}" font-size="13" text-anchor="middle" style="font-weight:600">${n[4]}</text><text x="${n[1]+n[3]/2}" y="${n[2]+41}" font-size="11.5" text-anchor="middle" style="fill:var(--mute)">${n[5]}</text></g>`).join('');
-const cls={'e-usb':'v5','e-chg':'v5','e-bat':'vb','e-bst':'v5','e-path':'v5','e-fuse':'v5','e-port':'v5','e-buck':'v5','e-3v3':'v3'};
+const cls={'e-usb':'v5','e-dc':'vb','e-buck5':'v5','e-term':'v5','e-sw':'v5','e-port':'v5','e-buck':'v5','e-3v3':'v3'};
 for(const k in cls)$(k).classList.add(cls[k]);
+const OUT=['e-sw','e-port','e-buck','e-3v3'];
 const M={
-usb:{on:['e-usb','e-chg','e-path','e-fuse','e-port','e-buck','e-3v3'],t1:'Source: USB-C charger, 5 V',t2:'3 A available · board and tiles using about 0.7 A',load:0.7,cap:3,t4:'Battery charging from USB at the same time',hl:{usb:'#d8782a',bat:'#7F77DD'},st:'Plugged into a charger: 5 V feeds every port and the 3.3 V regulator, and the battery charges.'},
-bat:{on:['e-bat','e-bst','e-path','e-fuse','e-port','e-buck','e-3v3'],t1:'Source: battery, 3.7 V boosted to 5 V',t2:'Cable out · same 5 V and 3.3 V to every port',load:0.7,cap:2,t4:'Screen shows battery level',hl:{bat:'#7F77DD',bst:'#d8782a'},st:'Cable unplugged: the power path switches to the battery with no reset. The boost converter keeps the 5 V rail at 5 V.'},
-weak:{on:['e-usb','e-path','e-fuse','e-port','e-buck','e-3v3'],t1:'Source: old laptop USB-A port, 5 V',t2:'Only 0.5 A available · tiles want 0.7 A',load:0.7,cap:0.5,t4:'Screen: "Low-power USB. Use a charger for gas and servo tiles."',hl:{usb:'#f59e0b',port:'#f59e0b'},st:'The board reads how much current the port offers. On a weak port it warns and limits the heavy tiles instead of crashing; the battery can cover short peaks.'},
-short:{on:['e-usb','e-chg','e-path','e-fuse','e-port','e-buck','e-3v3'],t1:'Source: USB-C charger, 5 V',t2:'Port 2 shorted · its fuse trips, others carry on',load:0.6,cap:3,t4:'Port 2 light blinks red, then recovers when the short is removed',hl:{fuse:'#ef4444'},st:'A short on one tile trips only that port\'s fuse. The 5 V rail, the 3.3 V regulator and the ESP32 never see it.'}};
+usb:{on:['e-usb',...OUT],t1:'Source: USB-C, 5 V',t2:'Feeds the 5 V rail directly',t4:'The same cable also uploads code',hl:{usb:'#d8782a'},st:'On USB-C, 5 V goes straight to the main rail. The port switches pass it to the tiles, and a buck converter makes 3.3 V for the ESP32 and the screen.'},
+dc:{on:['e-dc','e-buck5',...OUT],t1:'Source: DC jack, 7–24 V',t2:'A buck converter steps it down to 5 V',t4:'Handy for a bench supply or a wall adapter',hl:{dc:'#7F77DD',buck5:'#d8782a'},st:'From the DC jack, a buck converter brings anything from 7 to 24 V down to 5 V. Everything after the 5 V rail works the same as on USB.'},
+term:{on:['e-term',...OUT],t1:'Source: 5 V screw terminal',t2:'Overvoltage protection and an ideal diode in line',t4:'The ideal diode blocks current flowing back out of the board',hl:{term:'#d8782a'},st:'The screw terminal takes an external 5 V supply. Overvoltage protection guards the board if the supply is set too high.'},
+short:{on:['e-usb',...OUT],t1:'Source: USB-C, 5 V',t2:'Port 2 shorted · only its switch cuts out',t4:'Port 2 light blinks red; the other seven keep running',hl:{sw:'#ef4444'},st:'A short on one tile only trips that port\'s current-limited switch. The 5 V rail, the 3.3 V buck and the ESP32 never see it.'}};
 let cur='usb',user=false,vis=false;
 function show(k){cur=k;const m=M[k];document.querySelectorAll('#pwEdges path').forEach(p=>p.classList.toggle('on',m.on.includes(p.id)));
 N.forEach(n=>{const r=$('n-'+n[0]).querySelector('rect');const c=m.hl[n[0]];r.setAttribute('stroke',c||'var(--line)');r.setAttribute('stroke-width',c?2.5:1.2);});
 $('pwT1').textContent=m.t1;$('pwT2').textContent=m.t2;$('pwT4').textContent=m.t4;
-const sc=v=>34+250*Math.min(v,3.2)/3.2;$('pwLoad').setAttribute('width',sc(m.load)-34);$('pwLoad').setAttribute('fill',m.load>m.cap?'#d8782a':'#2f7a2a');
-$('pwCap').setAttribute('x1',sc(m.cap));$('pwCap').setAttribute('x2',sc(m.cap));$('pwT3').textContent=`load ${m.load} A / limit ${m.cap} A`;
 $('pwStatus').textContent=m.st;document.querySelectorAll('[data-pm]').forEach(b=>b.classList.toggle('primary',b.dataset.pm===k));}
 document.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{user=true;$('pwAuto').textContent='';show(b.dataset.pm);});
 const io=new IntersectionObserver(es=>es.forEach(e=>vis=e.isIntersecting));io.observe($('pw'));
-const order=['usb','bat','weak','short'];
+const order=['usb','dc','term','short'];
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(user||!vis)return;show(order[(order.indexOf(cur)+1)%4]);},4500);else $('pwAuto').textContent='';
 show('usb');
 }
 </script>
 
-<figcaption><b>Fig.</b> Power tree, animated. Click a mode to stop on it. Currents shown are estimates.</figcaption>
-<h3>Voltages and current</h3>
-<p>One USB-C cable powers the ESP32, the screen, the lights and every tile. USB brings in <b>5 V</b>; the board makes <b>3.3 V</b> from it. Every port offers both, so each tile uses the one it needs, and the signal pins are always 3.3 V. On battery, a boost converter raises the 3.7 V cell to the same 5 V.</p>
-<div class="tbl"><table class="stack">
-<caption>How much current the USB source can give</caption>
-<thead><tr><th>Plugged into</th><th class="num">Current</th><th>Good for</th></tr></thead>
-<tbody>
-<tr><td>Old laptop USB-A port</td><td class="num">0.5 A</td><td>Light tiles only; the board warns and limits heavy tiles</td></tr>
-<tr><td>USB 3 port</td><td class="num">0.9 A</td><td>A typical classroom set</td></tr>
-<tr><td>Laptop USB-C port</td><td class="num">1.5–3 A</td><td>Most sets</td></tr>
-<tr><td>USB-C charger</td><td class="num">3 A</td><td>Everything, including gas sensors, relays and servos</td></tr>
-</tbody></table></div>
-<p>The board reads how much current the USB source offers (through the USB-C CC lines) and shows a warning on its screen when a weak port cannot run the tiles fitted.</p>
+<figcaption><b>Fig.</b> Power tree, animated. Click a mode to stop on it.</figcaption>
+<h3>Voltages and protection</h3>
+<p>All three inputs feed one <b>5 V</b> rail, and a second buck converter makes <b>3.3 V</b> from it for the ESP32-S31 and the logic. Every port offers both, so each tile uses the one it needs, and the signal pins are always 3.3 V.</p>
+<p>TVS diodes protect the USB and DC inputs against spikes. Each port's 5 V supply goes through its own current-limited load switch, held off at boot by a pull-down resistor, so nothing powers up until the firmware switches it on. ESD protection arrays guard the port signal lines.</p>
 
 </section>
 <section id="lights">
@@ -311,7 +327,7 @@ show('usb');
 <tr><td>Off</td><td>Port empty</td><td>None</td></tr>
 <tr><td><span class="dot-amb">●</span> Amber</td><td>Adapter tile with an unknown sensor</td><td>Tell the app what is plugged in</td></tr>
 <tr><td><span class="dot-ok">●</span> Green</td><td>Tile detected and running</td><td>None</td></tr>
-<tr><td><span class="dot-bad">●</span> Red, blinking</td><td>Port fuse tripped (short or overload)</td><td>Remove or fix the tile; the port resets by itself</td></tr>
+<tr><td><span class="dot-bad">●</span> Red, blinking</td><td>Port switch tripped (short or overload)</td><td>Remove or fix the tile; the port comes back once the fault is cleared</td></tr>
 </tbody></table></div>
 </section>
 <section id="contact">
@@ -320,7 +336,7 @@ show('usb');
 <p>The firmware, libraries, apps and lesson material will be open source.</p>
 </section>
 </main>
-<footer><div class="wrap">Universal ESP32 Kit · Concept preview · Mohammed Olamilekan Aliyu · Concept preview. Figures are concept models; readings shown are sample values.</div></footer>
+<footer><div class="wrap">Universal ESP32 Kit · Mohammed Olamilekan Aliyu · Concept preview, updated December 2026. Fig. U1 shows the real PCB design; the other figures are concept models and readings shown are sample values.</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -346,18 +362,18 @@ const L=15;box(3.6,0.14,L,0x151515,0,0,0);
 [[-1.55,-L/2+0.25],[1.55,-L/2+0.25],[-1.55,L/2-0.25],[1.55,L/2-0.25]].forEach(([x,z])=>cyl(0.1,0.05,0xc0c0c0,x,0.095,z,null,true));
 box(3.0,0.004,0.7,0x333333,0,0.072,-L/2+0.45);flat(txt('Antenna zone, no copper',2.6,0.22,'#aaaaaa'),0,0.08,-L/2+0.45);
 box(1.8,0.22,1.3,0xb8bcc2,0,0.18,-5.9,null,true);flat(txt('ESP32-S31',1.4,0.3,'#333333'),0,0.295,-5.9);
-box(1.3,0.03,0.8,0x050505,0,0.085,-1.2);
-const screen=cp(1.2,0.72,(g,c,a,b,col)=>{g.fillStyle=col||'#7fd4ff';g.textAlign='center';g.textBaseline='middle';g.font='500 60px sans-serif';g.fillText(a||'Ready',c.width/2,c.height*0.36);g.font='400 44px sans-serif';g.fillText(b||'',c.width/2,c.height*0.72);},'#0a1a2a');flat(screen,0,0.105,-1.2);
-box(0.5,0.2,0.3,0xeeeeee,0,0.16,5.9);
+box(1.3,0.03,0.8,0x050505,0,0.085,0);
+const screen=cp(1.2,0.72,(g,c,a,b,col)=>{g.fillStyle=col||'#7fd4ff';g.textAlign='center';g.textBaseline='middle';g.font='500 60px sans-serif';g.fillText(a||'Ready',c.width/2,c.height*0.36);g.font='400 44px sans-serif';g.fillText(b||'',c.width/2,c.height*0.72);},'#0a1a2a');flat(screen,0,0.105,0);
+box(0.7,0.45,0.9,0x111111,-1.3,0.29,7.0);box(0.9,0.42,0.6,0x1d6fd8,1.3,0.28,7.05);
 box(0.3,0.18,0.36,0xf4f4f4,-1.5,0.16,6.1);box(0.3,0.18,0.36,0xf4f4f4,1.5,0.16,6.1);
-[-1.1,0,1.1].forEach(x=>box(0.32,0.12,0.32,0xcccccc,x,0.13,6.9,null,true));
+[-1.1,0,1.1].forEach(x=>box(0.32,0.12,0.32,0xcccccc,x,0.13,5.3,null,true));
 box(0.55,0.16,0.32,0x9a9a9a,0,0.15,7.36,null,true);
-const Z=[-4.5,-2.3,-0.1,2.1,4.3],ports=[],pl={};[-1,1].forEach(s=>Z.forEach(z=>ports.push({s,z})));
+const Z=[-3.3,-1.1,1.1,3.3],ports=[],pl={};[-1,1].forEach(s=>Z.forEach(z=>ports.push({s,z})));
 ports.forEach(({s,z})=>{const x=s*1.25;const ov=cyl(0.28,0.06,0x2c2c2c,x,0.08,z);ov.scale.set(1.1,1,2.2);
 for(let r=0;r<2;r++)for(let c=0;c<4;c++)cyl(0.045,0.05,0xd4a72c,x-0.1+r*0.2,0.11,z-0.33+c*0.22,null,true);
 box(1.0,0.14,0.08,0x555555,s*1.3,0.14,z-0.98);box(1.0,0.14,0.08,0x555555,s*1.3,0.14,z+0.98);
 pl[s+':'+z]=box(0.3,0.08,0.3,0xdddddd,s*0.35,0.1,z);});
-const T=[{n:'SHT40 temp',k:'sht',s:-1,z:[-4.5]},{n:'Gas MQ-2',k:'gas',s:-1,z:[-2.3]},{n:'Relay',k:'relay',s:-1,z:[-0.1]},{n:'Adapter',k:'ad',s:-1,z:[2.1]},{n:'Buzzer',k:'buzz',s:-1,z:[4.3]},{n:'Ultrasonic',k:'us',s:1,z:[-4.5,-2.3]},{n:'IMU motion',k:'imu',s:1,z:[-0.1]},{n:'LED bar',k:'led',s:1,z:[2.1,4.3]}];
+const T=[{n:'SHT40 temp',k:'sht',s:-1,z:[-3.3]},{n:'Gas MQ-2',k:'gas',s:-1,z:[-1.1]},{n:'Relay',k:'relay',s:-1,z:[1.1]},{n:'Adapter',k:'ad',s:-1,z:[3.3]},{n:'Ultrasonic',k:'us',s:1,z:[-3.3,-1.1]},{n:'LED bar',k:'led',s:1,z:[1.1,3.3]}];
 const tiles=[],tleds=[];const Y=0.37,top=0.19;
 T.forEach(t=>{const g=new THREE.Group();const d=t.z.length===2?4.2:2.0;t.cz=t.z.reduce((a,b)=>a+b)/t.z.length;
 box(2.2,0.3,d,0x232323,0,0,0,g);box(2.1,0.04,d-0.1,0x0d0d0d,0,0.17,0,g);const o=t.s*0.45;
@@ -391,10 +407,10 @@ function showStep(n,animate){tw=[];mode=null;pk.forEach(s=>s.material.opacity=0)
 for(let i=0;i<N;i++){if(i<n-1||(!animate&&i<n))setTile(i,true);else setTile(i,false);}
 if(animate&&n>0){const i=n-1,g=tiles[i],t=T[i];tween(0,0.55,q=>g.position.y=lerp(3.2,Y,q));tween(0.6,0.35,q=>g.position.x=lerp(t.s*2.75,t.s*1.85,q));tween(0.95,0.15,q=>g.position.y=Y-Math.sin(q*Math.PI)*0.04,()=>{led(i,t.k==='ad'?'amber':'green');});}
 step=n;$('hCtr').textContent=`Tile ${n} of ${N}`;
-if(n===0){screen.redraw('Ready','0 tiles');say('Empty board: ten ports, screen, battery, Qwiic sockets and USB-C.');}
+if(n===0){screen.redraw('Ready','0 tiles');say('Empty board: eight ports, screen, Qwiic sockets, DC jack, USB-C and 5 V terminal.');}
 else{const t=T[n-1];screen.redraw(t.n,n+' tiles');say(t.k==='ad'?`Adapter tile clicked in with an HC-SR04 bought online. Its light is amber until the student says what it is.`:`${t.n} tile: drop, slide, click. The board reads its ID chip and the light turns green.`);}}
 let playing=false;
-function play(){if(playing)return;playing=true;showStep(0,false);let i=0;const nxt=()=>{if(!playing)return;i++;showStep(i,true);if(i<N)setTimeout(nxt,1300);else{playing=false;setTimeout(()=>say('Board assembled: 8 tiles on 10 ports. Try an upload or short a port.'),1300);}};setTimeout(nxt,500);}
+function play(){if(playing)return;playing=true;showStep(0,false);let i=0;const nxt=()=>{if(!playing)return;i++;showStep(i,true);if(i<N)setTimeout(nxt,1300);else{playing=false;setTimeout(()=>say('Board assembled: 6 tiles on 8 ports. Try an upload or short a port.'),1300);}};setTimeout(nxt,500);}
 $('hPlay').onclick=play;
 $('hFwd').onclick=()=>{playing=false;showStep(Math.min(N,step+1),true);};
 $('hBack').onclick=()=>{playing=false;showStep(Math.max(0,step-1),false);};
@@ -409,7 +425,7 @@ tween(1.0,0.01,()=>{},()=>{lapS.redraw('AI workspace','> temp on screen|> LED ba
 tween(1.1,isU?2.0:3.0,q=>screen.redraw('Uploading',Math.round(q*100)+'%','#ffd27f'),()=>{mode=null;pk.forEach(s=>s.material.opacity=0);bulbs(true);screen.redraw('22.8 °C','Object 12 cm','#7fe0a0');lapS.redraw('AI workspace','> temp on screen|> LED bar shows distance|Done. Running on board.');say('Running: the screen shows 22.8 °C and the LED bar lights as you get closer. (Sample values.)');});}
 $('hUsb').onclick=()=>upload('usb');$('hWifi').onclick=()=>upload('wifi');
 $('hShort').onclick=()=>{full();tw=[];usb.visible=false;screen.redraw('Running','8 tiles');say('All tiles running…');
-tween(0.8,0.01,()=>{},()=>{led(1,'red');screen.redraw('Port 2 fault','Overcurrent','#ff8a8a');say('Port 2 shorted: its fuse trips. The other nine ports and the ESP32 keep running.');});
+tween(0.8,0.01,()=>{},()=>{led(1,'red');screen.redraw('Port 2 fault','Overcurrent','#ff8a8a');say('Port 2 shorted: its current-limited switch cuts out. The other seven ports and the ESP32 keep running.');});
 tween(3.0,0.01,()=>{},()=>{led(1,'green');screen.redraw('Running','Port 2 back');say('Fault removed: port 2 resets by itself and turns green again.');});};
 function loop(){requestAnimationFrame(loop);const t=now();tw.forEach(o=>{if(t<o.s)return;const p=Math.min(1,(t-o.s)/o.d);o.fn(ease(p));if(p>=1&&!o.f){o.f=true;o.done&&o.done();}});tw=tw.filter(o=>!o.f);
 if(mode==='usb')pk.forEach((s,i)=>{const q=((t-fT)*0.9+i/5)%1;s.position.copy(curve.getPoint(1-q));s.position.y+=0.15;s.material.opacity=Math.sin(q*Math.PI);});
@@ -426,7 +442,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(play,600);
 {
 const $=id=>document.getElementById(id);const NS='http://www.w3.org/2000/svg';
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||$('pk')).appendChild(e);return e;};
-$('swPorts').innerHTML=[0,1,2,3,4].map(r=>{const y=r<2?165+r*30:250+(r-2)*30;return [388,500].map(x=>`<rect x="${x}" y="${y}" width="12" height="22" rx="4" fill="#2c2c2c"/><circle cx="${x<450?408:492}" cy="${y+11}" r="4" fill="#22c55e"/>`).join('')}).join('');
+$('swPorts').innerHTML=[0,1,2,3].map(r=>{const y=r<2?165+r*30:250+(r-2)*30;return [388,500].map(x=>`<rect x="${x}" y="${y}" width="12" height="22" rx="4" fill="#2c2c2c"/><circle cx="${x<450?408:492}" cy="${y+11}" r="4" fill="#22c55e"/>`).join('')}).join('');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let gen=0;const sleep=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,150):ms));
 function send(pathId,rev,col,ms){const my=gen;const p=$(pathId),len=p.getTotalLength();p.setAttribute('stroke',col);const c=el('circle',{r:6,fill:col});const t0=performance.now();ms=reduce?60:(ms||900);
@@ -440,8 +456,8 @@ function reset(){gen++;$('pk').innerHTML='';['pUsb','pWifi','pLocal','pBle','pCl
 const BLUE='#1f5fa8',AMB='#d8782a',GRN='#2f7a2a',PUR='#7F77DD';
 async function ai(via){reset();const my=gen;const path=via==='usb'?'pUsb':'pWifi';const S=['Board reports its tiles','Student types the idea','AI writes and builds code',via==='usb'?'Upload down USB-C':'Upload over Wi-Fi','Program runs'];
 steps(S,0);say(`Board sends its tile list to the workspace over ${via==='usb'?'USB':'Wi-Fi'}.`);await send(path,true,AMB);if(my!==gen)return;
-lap([['tiles: SHT40 P1, LED bar P9+P10','#9fe1cb']]);steps(S,1);say('Student types what they want, in plain English.');await sleep(900);if(my!==gen)return;
-lap([['tiles: SHT40 P1, LED bar P9+P10','#9fe1cb'],['> show temp on screen'],['> LED bar when it gets hot']]);await sleep(900);if(my!==gen)return;
+lap([['tiles: SHT40 P1, LED bar P7+P8','#9fe1cb']]);steps(S,1);say('Student types what they want, in plain English.');await sleep(900);if(my!==gen)return;
+lap([['tiles: SHT40 P1, LED bar P7+P8','#9fe1cb'],['> show temp on screen'],['> LED bar when it gets hot']]);await sleep(900);if(my!==gen)return;
 steps(S,2);say('The AI writes the code and builds it.');lap([['> show temp on screen'],['> LED bar when it gets hot'],['writing code...','#ffd27f'],['build OK','#9fe1cb']]);await sleep(1200);if(my!==gen)return;
 steps(S,3);say(via==='usb'?'Uploading down the USB-C cable. Works on any school network.':'Uploading over Wi-Fi. No cable needed.');
 for(let i=0;i<5;i++){scr(`${(i+1)*20}%`,'#ffd27f');await send(path,false,BLUE,500);if(my!==gen)return;}
@@ -484,8 +500,8 @@ ident:{p:4600,init:s=>{s.innerHTML=board(10,95,260)+`<rect x="95" y="88" width="
 draw:(s,t)=>{const d=ez(seg(t,0,0.25));set(A_(s,'#t'),'transform',`translate(0 ${lp(-60,0,d)})`);const pu=seg(t,0.3,0.55);set(A_(s,'#chip'),'fill',pu>0&&pu<1&&Math.sin(pu*Math.PI*6)>0?A:'#555');const on=t>0.55&&t<0.95;set(A_(s,'#led'),'fill',on?G:OFF);set(A_(s,'#b'),'opacity',on?1:0);}},
 protect:{p:5000,init:s=>{let h=board(10,95,260);[50,140,230].forEach((x,i)=>{h+=`<rect x="${x-35}" y="70" width="70" height="25" rx="3" fill="#232323"/><circle id="l${i}" cx="${x}" cy="60" r="7" fill="${G}"/>`});s.innerHTML=h+`<path id="z" d="M146 8 L132 34 H144 L134 56" fill="none" stroke="${A}" stroke-width="3" opacity="0"/>`+tx(140,116,'',{id:'m',s:11});},
 draw:(s,t)=>{const hit=t>0.25&&t<0.72;set(A_(s,'#z'),'opacity',t>0.2&&t<0.32?1:0);set(A_(s,'#l1'),'fill',hit?(Math.sin(t*60)>0?R:'#7a1e1a'):G);A_(s,'#m').textContent=hit?'Port 2 off, others keep running':t>=0.72?'Fault cleared: port 2 back':'All ports running';}},
-power:{p:6000,init:s=>{s.innerHTML=`<rect x="70" y="30" width="140" height="70" rx="4" fill="#151515"/><rect x="100" y="42" width="80" height="34" rx="2" fill="#0a1a2a"/>`+tx(140,64,'22.8 °C',{id:'v',c:'#7fd4ff',b:1})+`<rect x="226" y="40" width="34" height="18" rx="3" fill="none" stroke="var(--ink)" stroke-width="1.5"/><rect x="260" y="45" width="3" height="8" fill="var(--ink)"/><rect id="bl" x="229" y="43" width="20" height="12" fill="${G}"/>`+tx(243,76,'',{id:'bt',s:11})+`<g id="u"><rect x="30" y="80" width="30" height="12" rx="2" fill="#9a9a9a"/><rect x="0" y="83" width="30" height="6" fill="#2b2b2b"/></g>`;},
-draw:(s,t)=>{const plugged=t<0.5;set(A_(s,'#u'),'transform',`translate(${plugged?lp(-40,0,ez(seg(t,0,0.12))):lp(0,-45,ez(seg(t,0.5,0.62)))} 0)`);const lv=plugged?lp(0.3,1,seg(t,0.1,0.5)):lp(1,0.6,seg(t,0.55,1));set(A_(s,'#bl'),'width',28*lv);set(A_(s,'#bl'),'fill',lv<0.4?A:G);A_(s,'#bt').textContent=plugged?'Charging':'On battery';A_(s,'#v').textContent=(22.6+0.4*Math.sin(t*Math.PI*4)).toFixed(1)+' °C';}},
+power:{p:6000,init:s=>{const ins=[['USB-C',22],['DC 7–24 V',52],['5 V terminal',82]];s.innerHTML=ins.map((n,i)=>`<rect id="in${i}" x="4" y="${n[1]-11}" width="84" height="20" rx="3" fill="#2b2b2b"/>`+tx(46,n[1]+3,n[0],{s:10.5,c:'#fff'})+`<path id="ln${i}" d="M88 ${n[1]-1} H104 V65 H120" fill="none" stroke="${OFF}" stroke-width="2"/>`).join('')+`<rect x="120" y="30" width="140" height="70" rx="4" fill="#151515"/><rect x="150" y="42" width="80" height="34" rx="2" fill="#0a1a2a"/>`+tx(190,64,'22.8 °C',{id:'v',c:'#7fd4ff',b:1})+tx(190,92,'',{id:'src',s:10,c:'#bbb'});},
+draw:(s,t)=>{const k=Math.min(2,Math.floor(t*3));const nm=['USB-C','DC jack','5 V terminal'];for(let i=0;i<3;i++){set(A_(s,'#in'+i),'fill',i===k?G:'#2b2b2b');set(A_(s,'#ln'+i),'stroke',i===k?G:OFF);}A_(s,'#src').textContent='Powered by '+nm[k];A_(s,'#v').textContent=(22.6+0.4*Math.sin(t*Math.PI*4)).toFixed(1)+' °C';}},
 upload:{p:5200,init:s=>{s.innerHTML=`<rect x="10" y="30" width="80" height="52" rx="4" fill="#0c1a2c"/><rect x="2" y="82" width="96" height="6" rx="2" fill="#9aa0a6"/><rect x="190" y="30" width="70" height="70" rx="4" fill="#151515"/><rect x="205" y="38" width="40" height="18" rx="2" fill="#b8bcc2"/><path id="cab" d="M98 85 C140 110,170 110,190 90" fill="none" stroke="#2b2b2b" stroke-width="3"/><g id="w" fill="none" stroke="${BLUE}" stroke-width="2.5"><path d="M130 40 Q140 30 150 40"/><path d="M124 34 Q140 18 156 34"/><path d="M118 28 Q140 6 162 28"/></g><circle id="d" r="5" fill="${BLUE}"/>`+tx(50,60,'code',{c:'#cfe3f7',s:11})+tx(140,116,'',{id:'m',b:1,s:11});s._p=A_(s,'#cab');},
 draw:(s,t)=>{const usb=t<0.5;set(A_(s,'#cab'),'opacity',usb?1:0.15);const d=A_(s,'#d');if(usb){const q=(t*6)%1,pt=s._p.getPointAtLength(q*s._p.getTotalLength());set(d,'cx',pt.x);set(d,'cy',pt.y);set(d,'opacity',1);}else set(d,'opacity',0);[...A_(s,'#w').children].forEach((p,i)=>set(p,'opacity',usb?0.1:(Math.sin(t*30-i)>0?1:0.25)));A_(s,'#m').textContent=usb?'Upload by USB-C':'Upload by Wi-Fi';}},
 radio:{p:3000,init:s=>{s.innerHTML=`<defs><pattern id="hx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#888" stroke-width="1"/></pattern></defs><rect x="60" y="60" width="160" height="50" rx="3" fill="#151515"/><rect x="90" y="48" width="100" height="24" fill="url(#hx)" stroke="#888"/><rect x="110" y="66" width="60" height="22" fill="#b8bcc2"/>`+[0,1,2].map(i=>`<circle id="r${i}" cx="140" cy="55" r="10" fill="none" stroke="${BLUE}" stroke-width="2"/>`).join('')+tx(140,104,'No copper under the antenna',{c:'#ddd',s:10});},
